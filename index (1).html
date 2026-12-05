@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فندق سحاب الوسام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، فاخر، مضياف
+   IDEA: بطاقة صعود إلى فندق فوق الغيم عند الغروب
+   PICTURE: مشهد سماء بطبقات غيوم وبرج الفندق بنوافذ مضيئة
+   COLOUR/TYPE: أزرق سماء عميق + رملي فاتح + مرجاني الغروب؛ El Messiri للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: هيرو كامل العرض، شريط حجز سريع، غرف، مرافق، مواعيد، حجز بخطوات، تواصل */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e9,#0d1820);--card:light-dark(#ffffff,#152530);--ink:light-dark(#14222e,#eef3f6);--mut:light-dark(#5b6b78,#9db0bd);--line:light-dark(#e4dccf,#24394a);--sky:#1f5d86;--sky2:color-mix(in srgb,var(--sky) 78%,#fff);--acc:#e0784a;--accd:light-dark(#c45f33,#f0946a);--soft:light-dark(#eaf2f7,#18303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+a{color:inherit}.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.dark{background:#000;color:#fff}
+.lbl{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.muted{color:var(--mut)}.small{font-size:13px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.sec-h p{margin:8px 0 0;max-width:60ch;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"El Messiri",serif;font-weight:700;font-size:20px}
+.brand svg{width:40px;height:40px;flex:none}
+.top nav{display:flex;gap:22px;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:var(--mut);font-weight:500}.top nav a:hover{color:var(--ink)}
+.top .act{display:flex;gap:8px;align-items:center}
+.adm{display:inline-flex;align-items:center;gap:6px}.adm[hidden]{display:none}
+.lang{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+@media(max-width:860px){.top nav{display:none}.top .act{margin-inline-start:auto}.top .btn{padding:0 16px}}
+@media(max-width:560px){.adm span{display:none}}
+@media(max-width:420px){.brand span{font-size:17px}.top .act .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" style="fill:var(--sky)"/><circle cx="26" cy="14" r="5" style="fill:var(--acc)"/><path d="M9 27a5 5 0 0 1 3-9 7 7 0 0 1 13 1 4.5 4.5 0 0 1 4 8z" fill="#fff"/></svg><span id="brandName">فندق سحاب الوسام</span></a>
+  <nav><a href="#rooms" data-i="nRooms">الغرف</a><a href="#amen" data-i="nAmen">المرافق</a><a href="#policy" data-i="nPolicy">المواعيد والسياسات</a><a href="#feedback" data-i="nFb">الشكاوى والاقتراحات</a><a href="#contact" data-i="nContact">تواصل معنا</a></nav>
+  <div class="act"><button class="lang adm" id="adminBtn" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i="admin">لوحة التحكم</span></button><button class="lang" id="langBtn">EN</button><a class="btn" href="#book" data-i="bookNow">احجز الآن</a></div>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:clamp(520px,78vh,720px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#1f5d86}
+.hero>svg,.hero>img,.shade{position:absolute;inset:0;width:100%;height:100%}.hero>img{object-fit:cover}.hero>img[hidden],.shade[hidden]{display:none}
+.shade{background:linear-gradient(to top,var(--bg),transparent 110px),linear-gradient(to left,rgba(6,22,36,.72),rgba(6,22,36,.12))}[dir=ltr] .shade{background:linear-gradient(to top,var(--bg),transparent 110px),linear-gradient(to right,rgba(6,22,36,.72),rgba(6,22,36,.12))}
+[dir=ltr] .hero>svg{transform:scaleX(-1)}
+.hero .in{position:relative;z-index:2;width:100%;padding:60px max(5vw,16px) 140px}
+.hero .txt{max-width:560px}
+.hero h1{font-size:clamp(40px,6.4vw,74px);text-shadow:0 4px 30px rgba(8,30,48,.35)}
+.hero p{font-size:clamp(17px,2vw,20px);margin:16px 0 26px;opacity:.95;max-width:46ch}
+.times{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.chip b{font-size:20px;font-family:"El Messiri",serif;white-space:nowrap}.chip span{font-size:13px;opacity:.9}
+.cloud{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+@media(max-width:600px){.hero .txt{background:linear-gradient(rgba(15,50,75,.35),rgba(15,50,75,.15));padding:18px;border-radius:20px}}
+</style>
+<section class="hero" id="home">
+<svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="g0" offset="0" stop-color="#173f60"/><stop id="g1" offset=".45" stop-color="#2f7aa8"/><stop id="g2" offset=".78" stop-color="#e9a27a"/><stop id="g3" offset="1" stop-color="#f3c79f"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2b8"/><stop offset=".35" stop-color="#ffb27d" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a66" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#16374f"/><stop offset=".82" stop-color="#1d4866"/><stop offset="1" stop-color="#3c6f8f"/></linearGradient>
+    <pattern id="win" width="26" height="34" patternUnits="userSpaceOnUse"><rect x="7" y="8" width="12" height="18" rx="2" fill="#ffd69a"/></pattern>
+    <pattern id="win2" width="26" height="34" patternUnits="userSpaceOnUse"><rect x="7" y="8" width="12" height="18" rx="2" fill="#0f2c40"/></pattern>
+    <g id="cl"><ellipse cx="0" cy="0" rx="90" ry="34"/><ellipse cx="60" cy="-22" rx="64" ry="40"/><ellipse cx="-50" cy="-14" rx="52" ry="30"/><ellipse cx="120" cy="4" rx="70" ry="26"/></g>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <circle id="sunC" cx="900" cy="470" r="230" fill="url(#sun)"/>
+  <g fill="#fff" opacity=".22" class="cloud"><use href="#cl" x="980" y="150"/><use href="#cl" x="640" y="90" transform="scale(.8)"/></g>
+  <g transform="translate(230 0)">
+    <rect x="-20" y="330" width="130" height="390" fill="#173a53"/><rect x="-20" y="330" width="130" height="390" fill="url(#win2)" opacity=".9"/>
+    <rect x="-8" y="360" width="104" height="300" fill="url(#win)" opacity=".55"/>
+    <path d="M100 210 L190 150 L280 210 V720 H100Z" fill="url(#tw)"/>
+    <rect x="112" y="230" width="156" height="460" fill="url(#win)" opacity=".85"/>
+    <rect x="112" y="300" width="156" height="68" fill="url(#win2)"/>
+    <rect x="112" y="470" width="78" height="68" fill="url(#win2)"/>
+    <path d="M190 150 L280 210 V720 H272 V214Z" fill="#fff" opacity=".18"/>
+    <rect x="186" y="96" width="8" height="58" fill="#1d4866"/><circle cx="190" cy="92" r="9" fill="#e0784a"/>
+    <rect x="270" y="400" width="150" height="320" fill="#1a4260"/><rect x="282" y="420" width="126" height="270" fill="url(#win)" opacity=".7"/>
+  </g>
+  <g fill="#fff" opacity=".55" class="cloud"><use href="#cl" x="120" y="520"/><use href="#cl" x="760" y="560"/></g>
+  <g style="fill:var(--bg)"><use href="#cl" x="60" y="690" transform="scale(1.4) translate(-20 -190)"/><use href="#cl" x="520" y="700"/><use href="#cl" x="900" y="680" transform="scale(1.2) translate(-150 -110)"/><rect x="0" y="690" width="1200" height="40"/></g>
+</svg>
+<img id="heroImg" alt="" hidden><div class="shade" id="heroShade" hidden></div>
+<div class="in wrap"><div class="txt">
+  <h1 id="hName">فندق سحاب الوسام</h1>
+  <p id="hTag"></p>
+</div></div>
+</section>
+
+<style>
+.quick{position:relative;z-index:5;margin:-84px max(5vw,16px) 0}
+.quick form{max-width:1240px;margin-inline:auto;background:var(--card);border-radius:24px;box-shadow:0 24px 60px rgba(10,40,60,.18);padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end}
+@media(max-width:860px){.quick form{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .btn{grid-column:1/-1}}
+</style>
+<div class="quick"><form id="qForm">
+  <label class="lbl"><span data-i="checkInDate">تاريخ الوصول</span><input type="date" id="qIn"></label>
+  <label class="lbl"><span data-i="checkOutDate">تاريخ المغادرة</span><input type="date" id="qOut"></label>
+  <label class="lbl"><span data-i="room">الغرفة</span><select id="qRoom"></select></label>
+  <label class="lbl"><span data-i="guests">عدد الضيوف</span><select id="qG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  <button class="btn" type="submit" data-i="checkAvail">متابعة الحجز</button>
+</form></div>
+
+<style>
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.about p{font-size:18px;color:var(--mut);margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat b{display:block;font:700 30px "El Messiri",serif;color:var(--sky2)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap about">
+  <div><h2 data-i="welcome">أهلًا بك في سحاب الوسام</h2><p id="aboutTxt"></p></div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<style>
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.room .art{aspect-ratio:16/9;position:relative;display:block;width:100%;padding:0;border:0;background:var(--soft)}.room .art svg,.room .art img{width:100%;height:100%;display:block;object-fit:cover}
+button.art{cursor:zoom-in}.cnt{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,12,20,.92);display:none;align-items:center;justify-content:center;padding:60px 12px}.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+.lb .x{top:12px;inset-inline-end:12px}.lb .pv{inset-inline-start:12px;top:50%}.lb .nx{inset-inline-end:12px;top:50%}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .tb{position:absolute;inset-inline:6px;bottom:6px;display:flex;gap:6px;justify-content:space-between}
+.th .tb button{min-height:32px;min-width:32px;border-radius:999px;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:13px;padding:0 8px}
+.th .main{position:absolute;top:6px;inset-inline-start:6px;background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:2px 8px}
+.room .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.room .meta{display:flex;flex-wrap:wrap;gap:8px}.room .meta span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:13px}
+.room .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.price b{font:700 24px "El Messiri",serif;white-space:nowrap}.price small{color:var(--mut)}
+.sample{font-size:13px;color:var(--mut);background:var(--soft);display:inline-block;padding:6px 12px;border-radius:10px}
+</style>
+<section class="band" id="rooms" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><h2 data-i="roomsTitle">غرفنا وأجنحتنا</h2><p data-i="roomsSub">مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.</p></div><span class="sample" id="sampleNote" data-i="sample">الأسعار وبيانات الدفع والتواصل حاليًا تجريبية، عدّلها من لوحة التحكم.</span></div>
+  <div class="rooms" id="roomList"></div>
+</div></section>
+
+<style>
+#amen{background:var(--sky);color:#fff}
+#amen .sec-h p{color:#cfe3ef}
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.am{display:flex;align-items:center;gap:12px;padding:18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:500}
+.am svg{width:28px;height:28px;flex:none;stroke:#ffc7a8}
+</style>
+<section class="band" id="amen"><div class="wrap">
+  <div class="sec-h"><div><h2 data-i="amenTitle">المرافق والخدمات</h2><p data-i="amenSub">كل ما تحتاجه لإقامة هادئة.</p></div></div>
+  <div class="amen" id="amenList"></div>
+</div></section>
+
+<style>
+.pol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 1.3fr;gap:18px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.tcard .big{font:700 clamp(40px,5vw,56px)/1 "El Messiri",serif;color:var(--sky2);white-space:nowrap;margin:10px 0}
+.tcard.acc .big{color:var(--accd)}
+.ptext{white-space:pre-line;color:var(--mut)}
+@media(max-width:900px){.pol{grid-template-columns:1fr 1fr}.pol .tcard:last-child{grid-column:1/-1}}
+@media(max-width:520px){.pol{grid-template-columns:1fr}}
+</style>
+<section class="band" id="policy"><div class="wrap">
+  <div class="sec-h"><div><h2 data-i="polTitle">المواعيد والسياسات</h2></div></div>
+  <div class="pol">
+    <div class="tcard"><span class="muted" data-i="checkIn">تسجيل الدخول</span><div class="big" id="pIn">4:00 م</div><span class="small muted" data-i="fromTime">ابتداءً من هذا الوقت</span></div>
+    <div class="tcard acc"><span class="muted" data-i="checkOut">تسجيل الخروج</span><div class="big" id="pOut">1:00 م</div><span class="small muted" data-i="untilTime">حتى هذا الوقت</span></div>
+    <div class="tcard"><h3 data-i="polHotel">سياسات الفندق</h3><p class="ptext" id="polTxt"></p></div>
+  </div>
+</div></section>
+
+<style>
+#book{background:var(--soft)}
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px)}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps div{flex:1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:600;flex:none}
+.steps .on{color:var(--ink);font-weight:600}.steps .on i{background:var(--acc);color:#fff}
+.steps .ok i{background:var(--sky2);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+.rpick{display:grid;gap:10px;max-height:460px;overflow-y:auto;padding-inline-end:4px}
+.rp{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer}
+.rp input{width:20px;height:20px;min-height:0;accent-color:var(--acc);flex:none}
+.rp.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.rp .n{flex:1}.rp .n small{display:block;color:var(--mut)}
+.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pay{border:1.5px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;background:var(--card);text-align:start;display:grid;gap:6px;min-height:110px}
+.pay.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.pay .t{font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px}
+.apl{background:#000;color:#fff;border-radius:8px;padding:3px 10px;font-weight:600;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.2px;direction:ltr}
+.bankbox{margin-top:16px;border-radius:18px;background:var(--soft);padding:18px;display:grid;gap:10px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brow b{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
+.cp{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:10px}
+.sum{position:sticky;top:90px}
+.sum h3{margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.line span:last-child{white-space:nowrap;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.tot b{font:700 30px "El Messiri",serif;color:var(--accd);white-space:nowrap}
+.done{text-align:center;display:grid;gap:12px;justify-items:center}
+.done .ok{width:72px;height:72px;border-radius:50%;background:#2e9e6a;display:grid;place-items:center}
+.code{font:700 26px ui-monospace,monospace;letter-spacing:2px;background:var(--soft);padding:8px 18px;border-radius:12px;direction:ltr}
+.wa{background:#1f9e57}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.grid2,.pays{grid-template-columns:1fr}.steps div span{display:none}}
+</style>
+<section class="band" id="book"><div class="wrap">
+  <div class="sec-h"><div><h2 data-i="bookTitle">احجز إقامتك</h2><p data-i="bookSub">ثلاث خطوات بسيطة، ويصلك تأكيد الحجز من الفندق.</p></div></div>
+  <div class="bk"><div class="panel" id="bkPanel"></div><aside class="panel sum" id="sum"></aside></div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ci{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:4px;text-decoration:none}
+.ci span{color:var(--mut);font-size:14px}.ci b{direction:ltr;unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere}
+.ci b.rtl{direction:inherit}
+.telc{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}.telc span{color:#fde6da}
+.mac{background:var(--sky);border-color:var(--sky);color:#fff;cursor:pointer}.mac span{color:#d4e7f3}
+.wac{background:#1f9e57;border-color:#1f9e57;color:#fff;cursor:pointer}.wac span{color:#e3f7ec}
+.fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:#1f9e57;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.fab[hidden]{display:none}
+footer{background:color-mix(in srgb,var(--sky) 45%,#05121c);color:#cfe0eb;padding:34px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer button{background:none;border:1px solid rgba(255,255,255,.25);color:#cfe0eb;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+</style>
+<style>
+.fbw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.fbtype{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fbtype button{min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.fbtype button.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.fbtype svg{width:22px;height:22px;stroke:var(--accd)}
+@media(max-width:860px){.fbw{grid-template-columns:1fr}}
+</style>
+<section class="band" id="feedback" style="background:var(--soft)"><div class="wrap fbw">
+  <div><h2 data-i="fbTitle">الشكاوى والاقتراحات</h2><p class="muted" data-i="fbSub">رأيك يهمنا. اكتب لنا شكواك أو اقتراحك وسنهتم بها في أقرب وقت.</p></div>
+  <div class="panel" id="fbPanel"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="sec-h"><div><h2 data-i="ctTitle">تواصل معنا</h2></div></div>
+  <div class="ct" id="ctList"></div>
+</div></section>
+<footer><div class="wrap"><div><b id="fName">فندق سحاب الوسام</b> · <span id="fYear"></span></div></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,20,30,.5);z-index:50;display:none}
+.ov.open{display:block}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(640px,100%);background:var(--bg);z-index:60;display:none;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.drawer.open{display:flex}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.dh h3{flex:1}
+.tabs{display:flex;gap:6px;padding:10px 20px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tabs button.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.db{flex:1;overflow-y:auto;padding:20px;display:grid;gap:14px;align-content:start}
+.df{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.del{background:none;border:1px solid #d9534f;color:#d9534f;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.bkc{display:grid;gap:6px;font-size:14px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.st.pending{background:#fde9c8;color:#8a5300}.st.confirmed{background:#d4f0e1;color:#1d6b45}.st.paid{background:#d6e8f7;color:#1f5d86}.st.cancelled{background:#f6d6d6;color:#9b2c2c}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:#10283a;color:#fff;padding:12px 20px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+[dir=rtl] .toast{transform:translateX(50%)}
+.toast.on{opacity:1}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Admin">
+  <div class="dh"><h3 data-i="admin">لوحة التحكم</h3><button class="cp" id="closeAdm" data-i="close">إغلاق</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="db" id="admBody"></div>
+  <div class="df" id="admFoot"><button class="btn" id="saveAdm" data-i="save">حفظ التغييرات</button><span class="small muted" id="saveNote" style="align-self:center"></span></div>
+</aside>
+<a class="fab" id="fab" target="_blank" rel="noopener" hidden aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.2 4.2 4.6 5 .7.2 1.6-.4 1.6-1.1l-1.4-.7-.8.7c-1-.4-2-1.4-2.4-2.4l.7-.8-.6-1.4c-.8 0-1.4.7-1.7.7z" fill="#fff" stroke="none"/></svg></a>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbImg" alt=""><button class="x" data-lbx aria-label="close">×</button><button class="pv" data-lbs="-1" aria-label="previous">‹</button><button class="nx" data-lbs="1" aria-label="next">›</button><div class="cap" id="lbCap"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const T={nRooms:["الغرف","Rooms"],nAmen:["المرافق","Amenities"],nPolicy:["المواعيد والسياسات","Times & policies"],nContact:["تواصل معنا","Contact"],nFb:["الشكاوى والاقتراحات","Feedback"],fbTitle:["الشكاوى والاقتراحات","Complaints & suggestions"],fbSub:["رأيك يهمنا. اكتب لنا شكواك أو اقتراحك وسنهتم بها في أقرب وقت.","Your opinion matters. Send us a complaint or suggestion and we will look into it promptly."],complaint:["شكوى","Complaint"],suggestion:["اقتراح","Suggestion"],fbName:["الاسم (اختياري)","Name (optional)"],fbPhone:["رقم الجوال (اختياري)","Mobile (optional)"],fbBk:["رقم الحجز (اختياري)","Booking no. (optional)"],fbMsg:["اكتب رسالتك","Your message"],fbSend:["إرسال","Send"],fbErr:["اكتب رسالتك أولًا.","Please write your message first."],fbDone:["شكرًا لك، وصلتنا رسالتك.","Thank you, we received your message."],fbDoneLocal:["لإيصالها للإدارة مباشرة أرسلها عبر واتساب.","To reach management directly, send it on WhatsApp."],fbAgain:["رسالة جديدة","New message"],tFb:["الشكاوى والاقتراحات","Feedback"],noFb:["لا توجد رسائل بعد.","No messages yet."],fbNew:["جديدة","New"],fbDoneSt:["تمت المعالجة","Resolved"],bookNow:["احجز الآن","Book now"],checkIn:["تسجيل الدخول","Check-in"],checkOut:["تسجيل الخروج","Check-out"],checkInDate:["تاريخ الوصول","Arrival"],checkOutDate:["تاريخ المغادرة","Departure"],room:["الغرفة","Room"],guests:["عدد الضيوف","Guests"],checkAvail:["متابعة الحجز","Continue booking"],welcome:["أهلًا بك في سحاب الوسام","Welcome to Sahab Al-Wesam"],roomsTitle:["غرفنا وأجنحتنا","Rooms & suites"],roomsSub:["مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.","Comfortable spaces with modern touches. Pick what suits your stay."],sample:["الأسعار وبيانات الدفع والتواصل حاليًا تجريبية، عدّلها من لوحة التحكم.","Prices, payment and contact details are samples for now. Edit them in the admin panel."],amenTitle:["المرافق والخدمات","Amenities & services"],amenSub:["كل ما تحتاجه لإقامة هادئة.","Everything you need for a calm stay."],polTitle:["المواعيد والسياسات","Times & policies"],fromTime:["ابتداءً من هذا الوقت","From this time"],untilTime:["حتى هذا الوقت","Until this time"],polHotel:["سياسات الفندق","Hotel policies"],bookTitle:["احجز إقامتك","Book your stay"],bookSub:["ثلاث خطوات بسيطة، ويصلك تأكيد الحجز من الفندق.","Three simple steps, then the hotel confirms your booking."],ctTitle:["تواصل معنا","Contact us"],admin:["لوحة التحكم","Admin panel"],close:["إغلاق","Close"],save:["حفظ التغييرات","Save changes"],
+s1:["الإقامة","Stay"],s2:["بياناتك","Your details"],s3:["الدفع","Payment"],perNight:["/ الليلة","/ night"],upTo:["حتى","Up to"],ppl:["ضيوف","guests"],sqm:["م²","m²"],choose:["اختر","Select"],next:["التالي","Next"],back:["رجوع","Back"],confirm:["تأكيد الحجز","Confirm booking"],fullName:["الاسم الكامل","Full name"],phone:["رقم الجوال","Mobile number"],email:["البريد الإلكتروني (اختياري)","Email (optional)"],notes:["ملاحظات أو طلبات خاصة","Notes or special requests"],transfer:["تحويل بنكي","Bank transfer"],transferD:["حوّل المبلغ إلى حساب الفندق وأرسل رقم العملية.","Transfer to the hotel account and share the reference."],appleD:["ادفع بلمسة واحدة من جهازك بأمان.","Pay securely with one touch."],bank:["البنك","Bank"],holder:["اسم المستفيد","Beneficiary"],iban:["رقم الآيبان","IBAN"],copy:["نسخ","Copy"],copied:["تم النسخ","Copied"],ref:["رقم عملية التحويل (اختياري)","Transfer reference (optional)"],payApple:["ادفع الآن عبر","Pay now with"],appleNoLink:["بعد تأكيد الحجز يرسل لك الفندق رابط الدفع عبر Apple Pay.","After you confirm, the hotel sends you an Apple Pay payment link."],appleLinkNote:["افتح صفحة الدفع، ثم اضغط تأكيد الحجز.","Open the payment page, then confirm your booking."],summary:["ملخص الحجز","Booking summary"],nights:["عدد الليالي","Nights"],subtotal:["المجموع","Subtotal"],vat:["ضريبة القيمة المضافة","VAT"],total:["الإجمالي","Total"],pickDates:["اختر التواريخ والغرفة لعرض السعر.","Pick dates and a room to see the price."],eDates:["اختر تاريخ وصول ومغادرة صحيحين.","Choose valid arrival and departure dates."],eRoom:["اختر الغرفة.","Choose a room."],eName:["اكتب الاسم ورقم الجوال.","Enter your name and mobile number."],eNoPay:["لا توجد طريقة دفع مفعّلة حاليًا.","No payment method is enabled."],doneT:["تم استلام طلب حجزك","Your booking request is in"],doneP:["احتفظ برقم الحجز. يتواصل معك الفندق لتأكيد الحجز والدفع.","Keep this number. The hotel will contact you to confirm and settle payment."],doneLocal:["أرسل الطلب للفندق عبر واتساب لإتمامه.","Send the request to the hotel on WhatsApp to complete it."],bookingNo:["رقم الحجز","Booking no."],sendWa:["إرسال الطلب عبر واتساب","Send via WhatsApp"],newB:["حجز جديد","New booking"],payMethod:["طريقة الدفع","Payment"],waHello:["مرحبًا، أرغب بتأكيد حجزي في","Hello, I'd like to confirm my booking at"],
+phoneL:["الهاتف","Phone"],waL:["واتساب","WhatsApp"],waTap:["اضغط للمحادثة","Tap to chat"],mailTap:["اضغط للمراسلة","Tap to email"],telTap:["اضغط للاتصال","Tap to call"],mailSub:["استفسار حجز -","Booking enquiry -"],waHi:["مرحبًا، أرغب بالاستفسار عن الحجز في","Hello, I have a booking question for"],emailL:["البريد","Email"],addrL:["العنوان","Address"],mapL:["الموقع على الخريطة","Location on map"],openMap:["افتح الخريطة","Open map"],
+tBk:["الحجوزات","Bookings"],tGen:["عام","General"],tLook:["المظهر والألوان","Look & colours"],tRooms:["الغرف","Rooms"],tAmen:["المرافق","Amenities"],tPay:["الدفع","Payment"],tCt:["التواصل","Contact"],noBk:["لا توجد حجوزات بعد.","No bookings yet."],status:["الحالة","Status"],pending:["بانتظار التأكيد","Pending"],confirmed:["مؤكد","Confirmed"],paid:["مدفوع","Paid"],cancelled:["ملغي","Cancelled"],del:["حذف","Delete"],sure:["تأكيد الحذف؟","Confirm delete?"],addRoom:["إضافة غرفة","Add room"],addAm:["إضافة ميزة","Add amenity"],saved:["تم الحفظ","Saved"],localNote:["التعديلات تُحفظ في هذا المتصفح فقط.","Changes are saved in this browser only."],sharedNote:["التعديلات تظهر لكل الزوار بعد الحفظ.","Changes go live for every visitor after saving."],failed:["تعذر الحفظ، حاول مرة أخرى.","Couldn't save, try again."],stats1:["دقيقة استقبال","Min check-in"],stats2:["خدمة الاستقبال","Reception"],stats3:["نوع إقامة","Room types"],stats4:["خدمات ومرافق","Amenities"]};
+const ICONS={wifi:"M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",parking:"M6 21V3h7a5 5 0 0 1 0 10H6",coffee:"M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3",pool:"M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 15V5a2 2 0 0 1 4 0M15 15V5a2 2 0 0 1 4 0M7 9h8",ac:"M12 2v20M4 6l16 12M20 6L4 18",bell:"M4 17h16M6 17a6 6 0 0 1 12 0M12 9V7M3 20h18",key:"M15 3a6 6 0 1 1-5.2 9L3 18.8V21h3v-2h2v-2h2l1.8-1.8A6 6 0 0 1 15 3z",star:"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"};
+const DEF={sample:true,name:{ar:"فندق سحاب الوسام",en:"Sahab Al-Wesam Hotel"},tagline:{ar:"إقامة فوق الغيم، براحة تليق بك وبعائلتك.",en:"A stay above the clouds, with comfort worthy of you and your family."},about:{ar:"في سحاب الوسام نجمع بين الضيافة الأصيلة والتصميم العصري. غرف هادئة، خدمة على مدار الساعة، وموقع يسهّل عليك الوصول لكل ما تحتاجه.",en:"At Sahab Al-Wesam we pair genuine hospitality with modern design: quiet rooms, round-the-clock service and a location close to everything you need."},checkIn:"16:00",checkOut:"13:00",cur:{ar:"ر.س",en:"SAR"},vat:15,
+rooms:[{"name": {"ar": "غرفة مفردة", "en": "Single Room"}, "desc": {"ar": "غرفة هادئة مثالية للمسافر الفردي.", "en": "A quiet room ideal for solo travellers."}, "beds": {"ar": "سرير مفرد", "en": "Single bed"}, "price": 220, "guests": 1, "size": 20, "color": "#2f7aa8", "on": true}, {"name": {"ar": "غرفة مزدوجة", "en": "Double Room"}, "desc": {"ar": "غرفة مريحة لشخصين بتجهيزات عصرية.", "en": "A comfortable room for two with modern fittings."}, "beds": {"ar": "سرير كوين", "en": "Queen bed"}, "price": 300, "guests": 2, "size": 26, "color": "#3b8fb8", "on": true}, {"name": {"ar": "غرفة توأم", "en": "Twin Room"}, "desc": {"ar": "سريران منفصلان، مناسبة للأصدقاء والزملاء.", "en": "Two separate beds, great for friends or colleagues."}, "beds": {"ar": "سريران مفردان", "en": "2 single beds"}, "price": 300, "guests": 2, "size": 26, "color": "#5a9fc4", "on": true}, {"name": {"ar": "غرفة ديلوكس", "en": "Deluxe Room"}, "desc": {"ar": "سرير كبير ومكتب عمل ومساحة أوسع.", "en": "King bed, work desk and extra space."}, "beds": {"ar": "سرير كينج", "en": "King bed"}, "price": 350, "guests": 2, "size": 32, "color": "#1f5d86", "on": true}, {"name": {"ar": "ديلوكس بإطلالة", "en": "Deluxe View Room"}, "desc": {"ar": "غرفة ديلوكس بإطلالة مميزة على المدينة.", "en": "A deluxe room with a standout city view."}, "beds": {"ar": "سرير كينج", "en": "King bed"}, "price": 400, "guests": 2, "size": 34, "color": "#16374f", "on": true}, {"name": {"ar": "غرفة ثلاثية", "en": "Triple Room"}, "desc": {"ar": "مساحة مرنة لثلاثة ضيوف.", "en": "Flexible space for three guests."}, "beds": {"ar": "سرير كينج + مفرد", "en": "King + single"}, "price": 420, "guests": 3, "size": 36, "color": "#e0784a", "on": true}, {"name": {"ar": "غرفة رباعية", "en": "Quad Room"}, "desc": {"ar": "أربعة أسرّة مفردة للمجموعات.", "en": "Four single beds for groups."}, "beds": {"ar": "أربعة أسرّة مفردة", "en": "4 single beds"}, "price": 480, "guests": 4, "size": 42, "color": "#d98b5f", "on": true}, {"name": {"ar": "غرفة عائلية", "en": "Family Room"}, "desc": {"ar": "غرفة واسعة للعائلة مع جلسة مريحة.", "en": "A spacious family room with a lounge corner."}, "beds": {"ar": "سرير كينج + سريران", "en": "King + 2 singles"}, "price": 520, "guests": 4, "size": 48, "color": "#c45f33", "on": true}, {"name": {"ar": "غرفة مهيأة لذوي الإعاقة", "en": "Accessible Room"}, "desc": {"ar": "مداخل واسعة ودورة مياه مهيأة بالكامل.", "en": "Wide entrances and a fully accessible bathroom."}, "beds": {"ar": "سرير كينج", "en": "King bed"}, "price": 350, "guests": 2, "size": 36, "color": "#6b7f99", "on": true}, {"name": {"ar": "جناح جونيور", "en": "Junior Suite"}, "desc": {"ar": "جناح بجلسة منفصلة داخل الغرفة.", "en": "A suite with a separate sitting area."}, "beds": {"ar": "سرير كينج + جلسة", "en": "King bed + sitting area"}, "price": 650, "guests": 2, "size": 55, "color": "#24506f", "on": true}, {"name": {"ar": "جناح سحاب", "en": "Sahab Suite"}, "desc": {"ar": "غرفة نوم وصالة منفصلة وإطلالة بانورامية.", "en": "Separate bedroom and living room with a panoramic view."}, "beds": {"ar": "سرير كينج + صالة", "en": "King bed + living room"}, "price": 850, "guests": 3, "size": 70, "color": "#10283a", "on": true}, {"name": {"ar": "جناح عائلي", "en": "Family Suite"}, "desc": {"ar": "غرفتا نوم وصالة لإقامة عائلية مريحة.", "en": "Two bedrooms and a living room for families."}, "beds": {"ar": "غرفتا نوم + صالة", "en": "2 bedrooms + living room"}, "price": 1100, "guests": 6, "size": 95, "color": "#a9502c", "on": true}, {"name": {"ar": "جناح الوسام الملكي", "en": "Al-Wesam Royal Suite"}, "desc": {"ar": "أفخم أجنحتنا بصالة وغرفة طعام وخدمة خاصة.", "en": "Our finest suite with living and dining rooms and private service."}, "beds": {"ar": "غرفتا نوم + صالة + طعام", "en": "2 bedrooms + living + dining"}, "price": 1800, "guests": 6, "size": 140, "color": "#7a3b20", "on": true}],
+amen:[{ar:"واي فاي مجاني",en:"Free Wi-Fi",icon:"wifi"},{ar:"مواقف سيارات",en:"Parking",icon:"parking"},{ar:"إفطار",en:"Breakfast",icon:"coffee"},{ar:"تكييف مركزي",en:"Air conditioning",icon:"ac"},{ar:"استقبال 24 ساعة",en:"24h reception",icon:"bell"},{ar:"دخول ذكي بالمفتاح",en:"Smart key access",icon:"key"}],
+policy:{ar:"• يلزم إبراز الهوية الوطنية أو الإقامة أو جواز السفر عند الوصول.\n• الإلغاء مجاني قبل 48 ساعة من موعد الوصول.\n• يُمنع التدخين داخل الغرف.\n• الخروج المتأخر حسب التوفر وقد تُطبق رسوم إضافية.",en:"• A national ID, residency or passport is required at check-in.\n• Free cancellation up to 48 hours before arrival.\n• No smoking inside rooms.\n• Late check-out depends on availability and may carry a fee."},
+theme:{primary:"#1f5d86",accent:"#e0784a",bg:"#f6f1e9",bgDark:"#0d1820",hero:"dusk",sky:["#173f60","#2f7aa8","#e9a27a","#f3c79f"],img:""},
+transferOn:true,bank:{bank:"مصرف الراجحي",holder:"فندق سحاب الوسام",iban:"SA03 8000 0000 6080 1016 7519"},applePay:{on:true,link:""},
+contact:{phone:"+966 55 883 9446",whatsapp:"966558839446",email:"info@example.com",addr:{ar:"المملكة العربية السعودية",en:"Saudi Arabia"},map:""}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const merge=(d,s)=>{const o=clone(d);for(const k in s){o[k]=(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k]))?merge(o[k],s[k]):s[k]}return o};
+const $=id=>document.getElementById(id);
+let FB={type:'suggestion',name:'',phone:'',bk:'',msg:''},fbDone=null,feedback=[];
+let S=clone(DEF),L='ar',db=null,canAdmin=false,shared=false,bookings=[],draft=null,tab='bk',step=1,done=null;
+try{const s=localStorage.getItem('sw_settings2');if(s){S=merge(DEF,JSON.parse(s));if(String(S.contact.whatsapp).replace(/\D/g,'')=='966500000000')S.contact.whatsapp=DEF.contact.whatsapp;if(String(S.contact.phone).replace(/\D/g,'')=='966500000000')S.contact.phone=DEF.contact.phone}L=localStorage.getItem('sw_lang')||'ar'}catch(e){}
+const t=k=>(T[k]||[k,k])[L==='ar'?0:1];
+const tx=o=>o?(o[L]||o.ar||o.en||''):'';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addDay=(iso,n)=>{const[y,m,d]=iso.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const B={in:today(),out:addDay(today(),1),room:0,guests:2,name:'',phone:'',email:'',notes:'',pay:'transfer',ref:''};
+const fmtTime=v=>{const[h,m]=String(v||'00:00').split(':').map(Number);const h12=((h+11)%12)+1;return h12+':'+pad(m||0)+' '+(L==='ar'?(h<12?'ص':'م'):(h<12?'AM':'PM'))};
+const fmtDate=iso=>{if(!iso)return'';const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(L==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const money=n=>(Math.round(n*100)/100).toLocaleString('en-US')+' '+tx(S.cur);
+const nights=()=>{if(!B.in||!B.out)return 0;const[a,b]=[B.in,B.out].map(s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)});return Math.round((b-a)/864e5)};
+const col=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#2f7aa8';
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[k]||ICONS.star}"/></svg>`;
+const art=c=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="${col(c)}"/><rect width="320" height="180" fill="#fff" opacity=".08"/><rect x="200" y="24" width="92" height="70" rx="8" fill="#fff" opacity=".22"/><ellipse cx="232" cy="62" rx="22" ry="10" fill="#fff" opacity=".85"/><ellipse cx="254" cy="56" rx="17" ry="10" fill="#fff" opacity=".85"/><circle cx="272" cy="44" r="8" fill="#ffc7a8"/><rect x="28" y="78" width="200" height="34" rx="12" fill="#fff" opacity=".5"/><rect x="28" y="104" width="200" height="48" rx="12" fill="#fff" opacity=".92"/><rect x="44" y="88" width="62" height="20" rx="8" fill="#fff"/><rect x="118" y="88" width="62" height="20" rx="8" fill="#fff"/><rect x="28" y="124" width="200" height="8" fill="${col(c)}" opacity=".25"/><rect x="34" y="152" width="9" height="16" fill="#000" opacity=".25"/><rect x="214" y="152" width="9" height="16" fill="#000" opacity=".25"/><rect y="168" width="320" height="12" fill="#000" opacity=".14"/></svg>`;
+const waLink=(txt)=>{const w=String(S.contact.whatsapp||'').replace(/\D/g,'');return w?'https://api.whatsapp.com/send?phone='+w+'&text='+encodeURIComponent(txt??(t('waHi')+' '+tx(S.name))):''};
+const PRESETS={dusk:["#173f60","#2f7aa8","#e9a27a","#f3c79f"],day:["#3f8fc9","#86c3e8","#cfe8f5","#eef7fb"],night:["#050f19","#0f2a40","#234864","#3a5e78"],sand:["#b9764a","#e1aa79","#f3d6b6","#fbefe1"],rose:["#5b2c4a","#b5577a","#f0a7a0","#fbd9c8"]};
+const DEFTHEME={primary:"#1f5d86",accent:"#e0784a",bg:"#f6f1e9",bgDark:"#0d1820",hero:"dusk",sky:["#173f60","#2f7aa8","#e9a27a","#f3c79f"],img:""};
+const hx=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d;
+function applyTheme(th){th={...DEFTHEME,...(th||{})};const r=document.documentElement.style;r.setProperty('--sky',hx(th.primary,DEFTHEME.primary));r.setProperty('--acc',hx(th.accent,DEFTHEME.accent));r.setProperty('--accd',`light-dark(color-mix(in srgb,${hx(th.accent,DEFTHEME.accent)} 85%,#000),color-mix(in srgb,${hx(th.accent,DEFTHEME.accent)} 75%,#fff))`);r.setProperty('--bg',`light-dark(${hx(th.bg,DEFTHEME.bg)},${hx(th.bgDark,DEFTHEME.bgDark)})`);
+  const sk=th.hero=='custom'?(th.sky||[]):(PRESETS[th.hero]||PRESETS.dusk);[0,1,2,3].forEach(i=>$('g'+i).setAttribute('stop-color',hx(sk[i],PRESETS.dusk[i])));$('sunC').style.opacity=th.hero=='night'?'.25':'1';
+  const ok=typeof th.img=='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(th.img);$('heroImg').hidden=!ok;$('heroShade').hidden=!ok;if(ok){if($('heroImg').src!==th.img)$('heroImg').src=th.img}else $('heroImg').removeAttribute('src')}
+async function shrink(file,maxW=1600,lim=230000){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});const sc=Math.min(1,maxW/im.naturalWidth);const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,d;do{d=c.toDataURL('image/jpeg',q);q-=.08}while(d.length>lim&&q>.3);return d}finally{URL.revokeObjectURL(url)}}
+const okImg=s=>typeof s=='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const photos=r=>(Array.isArray(r.photos)?r.photos:[]).filter(okImg);
+const activeRooms=()=>S.rooms.map((r,i)=>({...r,i})).filter(r=>r.on);
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+
+function renderSite(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.title=tx(S.name);applyTheme(S.theme);
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+  $('langBtn').textContent=L==='ar'?'EN':'عربي';
+  ['brandName','hName','fName'].forEach(id=>$(id).textContent=tx(S.name));
+  $('hTag').textContent=tx(S.tagline);$('aboutTxt').textContent=tx(S.about);
+  $('pIn').textContent=fmtTime(S.checkIn);$('pOut').textContent=fmtTime(S.checkOut);
+  $('polTxt').textContent=tx(S.policy);$('sampleNote').hidden=!S.sample;
+  $('fYear').textContent='© '+new Date().getFullYear();
+  const ar=activeRooms();
+  $('stats').innerHTML=[['24/7',t('stats2')],[String(S.amen.length),t('stats4')]].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span class="muted small">${esc(s)}</span></div>`).join('');
+  $('roomList').innerHTML=ar.map(r=>`<article class="room">${photos(r).length?`<button class="art" data-gal="${r.i}" aria-label="${esc(tx(r.name))}"><img src="${esc(photos(r)[0])}" alt="${esc(tx(r.name))}" loading="lazy">${photos(r).length>1?`<span class="cnt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>${photos(r).length}</span>`:''}</button>`:`<div class="art">${art(r.color)}</div>`}<div class="b"><h3>${esc(tx(r.name))}</h3><p class="muted" style="margin:0">${esc(tx(r.desc))}</p><div class="meta"><span>${esc(tx(r.beds))}</span><span>${t('upTo')} ${esc(r.guests)} ${t('ppl')}</span><span>${esc(r.size)} ${t('sqm')}</span></div><div class="foot"><div class="price"><b>${esc(money(+r.price||0))}</b> <small>${t('perNight')}</small></div><button class="btn" data-pick="${r.i}">${t('bookNow')}</button></div></div></article>`).join('');
+  $('amenList').innerHTML=S.amen.map(a=>`<div class="am">${icon(a.icon)}<span>${esc(tx(a))}</span></div>`).join('');
+  $('qRoom').innerHTML=ar.map(r=>`<option value="${r.i}"${r.i==B.room?' selected':''}>${esc(tx(r.name))}</option>`).join('');
+  $('qIn').min=today();$('qOut').min=addDay(today(),1);$('qIn').value=B.in;$('qOut').value=B.out;
+  const c=S.contact,https=u=>/^https:\/\//i.test(u||'');
+  $('ctList').innerHTML=[c.phone&&`<a class="ci telc" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}"><span>${t('phoneL')} · ${t('telTap')}</span><b>${esc(c.phone)}</b></a>`,c.whatsapp&&`<a class="ci wac" href="${esc(waLink())}" target="_blank" rel="noopener"><span>${t('waL')} · ${t('waTap')}</span><b>+${esc(String(c.whatsapp).replace(/\D/g,''))}</b></a>`,c.email&&`<a class="ci mac" href="mailto:${esc(c.email.trim())}?subject=${encodeURIComponent(t('mailSub')+' '+tx(S.name))}"><span>${t('emailL')} · ${t('mailTap')}</span><b>${esc(c.email)}</b></a>`,tx(c.addr)&&`<div class="ci"><span>${t('addrL')}</span><b class="rtl">${esc(tx(c.addr))}</b></div>`,https(c.map)&&`<a class="ci" href="${esc(c.map)}" target="_blank" rel="noopener"><span>${t('mapL')}</span><b class="rtl">${t('openMap')} ↗</b></a>`].filter(Boolean).join('');
+  const fl=waLink();$('fab').hidden=!fl;if(fl)$('fab').href=fl;
+  if(!ar.some(r=>r.i==B.room)&&ar[0])B.room=ar[0].i;
+  renderBook();renderFb();
+}
+
+function calc(){const r=S.rooms[B.room],n=nights();if(!r||n<1)return null;const sub=n*(+r.price||0),v=sub*(+S.vat||0)/100;return{r,n,sub,v,tot:sub+v}}
+function renderSum(){
+  const c=calc();
+  $('sum').innerHTML=`<h3>${t('summary')}</h3>`+(c?`<div class="line"><span>${t('room')}</span><span>${esc(tx(c.r.name))}</span></div><div class="line"><span>${t('checkIn')}</span><span>${esc(fmtDate(B.in))} · ${esc(fmtTime(S.checkIn))}</span></div><div class="line"><span>${t('checkOut')}</span><span>${esc(fmtDate(B.out))} · ${esc(fmtTime(S.checkOut))}</span></div><div class="line"><span>${t('guests')}</span><span>${esc(B.guests)}</span></div><div class="line"><span>${t('nights')}</span><span>${c.n} × ${esc(money(+c.r.price||0))}</span></div><div class="line"><span>${t('subtotal')}</span><span>${esc(money(c.sub))}</span></div>${+S.vat?`<div class="line"><span>${t('vat')} ${esc(S.vat)}%</span><span>${esc(money(c.v))}</span></div>`:''}<div class="tot"><span>${t('total')}</span><b>${esc(money(c.tot))}</b></div>`:`<p class="muted">${t('pickDates')}</p>`);
+}
+function renderFb(){
+  const P=$('fbPanel');
+  if(fbDone){const w=String(S.contact.whatsapp||'').replace(/\D/g,'');P.innerHTML=`<div class="done"><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div><h3>${t('fbDone')}</h3>${fbDone.saved?'':`<p class="muted">${t('fbDoneLocal')}</p>`}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${w&&!fbDone.saved?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(`${t(fbDone.type)} - ${tx(S.name)}\n${fbDone.msg}${fbDone.bk?'\n'+t('bookingNo')+': '+fbDone.bk:''}${fbDone.name?'\n'+fbDone.name:''}${fbDone.phone?' · '+fbDone.phone:''}`))}">${t('sendWa')}</a>`:''}<button class="btn ghost" data-fbagain>${t('fbAgain')}</button></div></div>`;return}
+  const ic={complaint:'M12 8v5M12 16.5h.01M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',suggestion:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z'};
+  P.innerHTML=`<div class="fbtype">${['complaint','suggestion'].map(k=>`<button class="${FB.type==k?'sel':''}" data-fbt="${k}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[k]}"/></svg>${t(k)}</button>`).join('')}</div><div class="grid2" style="margin-top:14px"><label class="lbl">${t('fbName')}<input data-fb="name" autocomplete="name" value="${esc(FB.name)}"></label><label class="lbl">${t('fbPhone')}<input data-fb="phone" type="tel" dir="ltr" value="${esc(FB.phone)}"></label><label class="lbl full">${t('fbBk')}<input data-fb="bk" dir="ltr" placeholder="SW-" value="${esc(FB.bk)}"></label><label class="lbl full">${t('fbMsg')}<textarea data-fb="msg" style="min-height:130px">${esc(FB.msg)}</textarea></label></div><p class="err" id="fbErr"></p><button class="btn" id="fbSend">${t('fbSend')}</button>`;
+}
+async function sendFb(){
+  if(!FB.msg.trim()){$('fbErr').textContent=t('fbErr');return}
+  const id='FB-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const f={id,type:FB.type,name:FB.name.trim(),phone:FB.phone.trim(),bk:FB.bk.trim(),msg:FB.msg.trim(),status:'new',created:new Date().toISOString()};
+  $('fbSend').disabled=true;let saved=false;
+  if(db){try{await db.collection('feedback').doc(id).set(f);saved=true}catch(e){}}
+  if(!saved){try{const l=JSON.parse(localStorage.getItem('sw_feedback')||'[]');l.unshift(f);localStorage.setItem('sw_feedback',JSON.stringify(l));if(!db)feedback=l}catch(e){}}
+  fbDone={...f,saved};FB={type:'suggestion',name:'',phone:'',bk:'',msg:''};renderFb();
+}
+async function setFb(id,st){const f=feedback.find(x=>x.id==id);if(!f)return;f.status=st;if(shared){try{await db.doc('feedback/'+id).update({status:st})}catch(e){toast(t('failed'))}}else{try{localStorage.setItem('sw_feedback',JSON.stringify(feedback))}catch(e){}}renderAdmin()}
+async function delFb(id){feedback=feedback.filter(x=>x.id!=id);if(shared){try{await db.doc('feedback/'+id).delete()}catch(e){toast(t('failed'))}}else{try{localStorage.setItem('sw_feedback',JSON.stringify(feedback))}catch(e){}}renderAdmin()}
+let lbR=0,lbI=0;
+function showLb(){const ps=photos(S.rooms[lbR]||{});if(!ps.length)return;lbI=(lbI+ps.length)%ps.length;$('lbImg').src=ps[lbI];$('lbCap').textContent=tx(S.rooms[lbR].name)+'  ·  '+(lbI+1)+' / '+ps.length;document.querySelectorAll('#lb .pv,#lb .nx').forEach(b=>b.hidden=ps.length<2);$('lb').classList.add('open')}
+function payOpts(){return[S.transferOn&&'transfer',S.applePay.on&&'apple'].filter(Boolean)}
+function renderBook(){
+  renderSum();
+  const P=$('bkPanel');
+  if(done){
+    const w=String(S.contact.whatsapp||'').replace(/\D/g,'');
+    P.innerHTML=`<div class="done"><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div><h3>${t('doneT')}</h3><span class="muted">${t('bookingNo')}</span><div class="code">${esc(done.id)}</div><p class="muted" style="max-width:46ch">${t(done.saved?'doneP':'doneLocal')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${w?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(waMsg(done)))}">${t('sendWa')}</a>`:''}<button class="btn ghost" data-new>${t('newB')}</button></div></div>`;
+    return;
+  }
+  const steps=[t('s1'),t('s2'),t('s3')].map((s,i)=>`<div class="${i+1==step?'on':i+1<step?'ok':''}"><i>${i+1<step?'✓':i+1}</i><span>${s}</span></div>`).join('');
+  let h='';
+  if(step==1){
+    const max=Math.max(1,+(S.rooms[B.room]?.guests)||6);
+    h=`<div class="grid2"><label class="lbl">${t('checkInDate')}<input type="date" data-b="in" min="${today()}" value="${esc(B.in)}"></label><label class="lbl">${t('checkOutDate')}<input type="date" data-b="out" min="${esc(addDay(B.in||today(),1))}" value="${esc(B.out)}"></label><label class="lbl full">${t('guests')}<select data-b="guests">${Array.from({length:max},(_,i)=>`<option${i+1==B.guests?' selected':''}>${i+1}</option>`).join('')}</select></label><div class="rpick full">${activeRooms().map(r=>`<label class="rp${r.i==B.room?' sel':''}"><input type="radio" name="rm" data-b="room" value="${r.i}"${r.i==B.room?' checked':''}><span class="n"><b>${esc(tx(r.name))}</b><small>${esc(tx(r.beds))} · ${t('upTo')} ${esc(r.guests)} ${t('ppl')}</small></span><span class="price"><b style="font-size:18px">${esc(money(+r.price||0))}</b> <small>${t('perNight')}</small></span></label>`).join('')}</div></div>`;
+  }else if(step==2){
+    h=`<div class="grid2"><label class="lbl full">${t('fullName')}<input data-b="name" autocomplete="name" value="${esc(B.name)}"></label><label class="lbl">${t('phone')}<input data-b="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" value="${esc(B.phone)}"></label><label class="lbl">${t('email')}<input data-b="email" type="email" dir="ltr" autocomplete="email" value="${esc(B.email)}"></label><label class="lbl full">${t('notes')}<textarea data-b="notes">${esc(B.notes)}</textarea></label></div>`;
+  }else{
+    const ops=payOpts();if(!ops.includes(B.pay)&&ops[0])B.pay=ops[0];
+    h=`<div class="pays">${ops.includes('transfer')?`<button class="pay${B.pay=='transfer'?' sel':''}" data-pay="transfer"><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>${t('transfer')}</span><span class="muted small">${t('transferD')}</span></button>`:''}${ops.includes('apple')?`<button class="pay${B.pay=='apple'?' sel':''}" data-pay="apple"><span class="t"><span class="apl">Apple Pay</span></span><span class="muted small">${t('appleD')}</span></button>`:''}</div>`;
+    if(!ops.length)h+=`<p class="err">${t('eNoPay')}</p>`;
+    if(B.pay=='transfer'&&ops.includes('transfer'))h+=`<div class="bankbox">${[['bank',S.bank.bank],['holder',S.bank.holder],['iban',S.bank.iban]].map(([k,v])=>`<div class="brow"><span><span class="muted small">${t(k)}</span><br><b>${esc(v)}</b></span><button class="cp" data-copy="${esc(v)}">${t('copy')}</button></div>`).join('')}${calc()?`<div class="brow"><span class="muted small">${t('total')}</span><b>${esc(money(calc().tot))}</b></div>`:''}<label class="lbl">${t('ref')}<input data-b="ref" dir="ltr" value="${esc(B.ref)}"></label></div>`;
+    if(B.pay=='apple'&&ops.includes('apple'))h+=`<div class="bankbox">${/^https:\/\//i.test(S.applePay.link||'')?`<a class="btn dark" href="${esc(S.applePay.link)}" target="_blank" rel="noopener">${t('payApple')} <span style="direction:ltr;font-family:-apple-system,system-ui">Apple Pay</span></a><span class="muted small">${t('appleLinkNote')}</span>`:`<span class="muted">${t('appleNoLink')}</span>`}</div>`;
+  }
+  P.innerHTML=`<div class="steps">${steps}</div>${h}<p class="err" id="err"></p><div class="navb">${step>1?`<button class="btn ghost" data-step="-1">${t('back')}</button>`:'<span></span>'}${step<3?`<button class="btn" data-step="1">${t('next')}</button>`:`<button class="btn" id="confirmBtn">${t('confirm')}</button>`}</div>`;
+}
+function waMsg(b){return `${t('waHello')} ${tx(S.name)}\n${t('bookingNo')}: ${b.id}\n${t('room')}: ${b.roomName}\n${t('checkIn')}: ${b.in}\n${t('checkOut')}: ${b.out}\n${t('guests')}: ${b.guests}\n${t('total')}: ${money(b.total)}\n${t('payMethod')}: ${b.pay=='apple'?'Apple Pay':t('transfer')}${b.ref?' ('+b.ref+')':''}\n${b.name} · ${b.phone}`}
+function validate(){
+  if(step==1){if(!B.in||!B.out||nights()<1)return t('eDates');if(!S.rooms[B.room]||!S.rooms[B.room].on)return t('eRoom')}
+  if(step==2&&(!B.name.trim()||B.phone.replace(/\D/g,'').length<7))return t('eName');
+  if(step==3&&!payOpts().length)return t('eNoPay');
+  return'';
+}
+async function submit(){
+  const e=validate();if(e){$('err').textContent=e;return}
+  const c=calc();if(!c){$('err').textContent=t('eDates');return}
+  const id='SW-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const b={id,in:B.in,out:B.out,nights:c.n,room:B.room,roomName:tx(c.r.name),guests:+B.guests,name:B.name.trim(),phone:B.phone.trim(),email:B.email.trim(),notes:B.notes.trim(),pay:B.pay,ref:B.ref.trim(),total:c.tot,status:'pending',lang:L,created:new Date().toISOString()};
+  $('confirmBtn').disabled=true;let saved=false;
+  if(db){try{await db.collection('bookings').doc(id).set(b);saved=true}catch(err){}}
+  if(!saved){try{const l=JSON.parse(localStorage.getItem('sw_bookings')||'[]');l.unshift(b);localStorage.setItem('sw_bookings',JSON.stringify(l));if(!db){bookings=l}}catch(err){}}
+  done={...b,saved};renderBook();$('book').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- Admin ---------- */
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setp=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null)a[k]={};a=a[k]});a[ks.at(-1)]=v};
+const F=(label,k,type='text',extra='')=>type=='area'?`<label class="lbl">${esc(label)}<textarea data-k="${k}" ${extra}>${esc(get(draft,k))}</textarea></label>`:type=='check'?`<label class="chk"><input type="checkbox" data-k="${k}"${get(draft,k)?' checked':''}>${esc(label)}</label>`:`<label class="lbl">${esc(label)}<input type="${type}" data-k="${k}" ${type=='number'?'data-n step="any"':''} ${extra} value="${esc(get(draft,k))}"></label>`;
+const pair=(label,k,type)=>`<div class="grid2">${F(label+' (عربي)',k+'.ar',type,'dir="rtl"')}${F(label+' (English)',k+'.en',type,'dir="ltr"')}</div>`;
+const TABS=['bk','fb','gen','look','rooms','amen','pay','ct'];
+const TL={bk:'tBk',fb:'tFb',gen:'tGen',look:'tLook',rooms:'tRooms',amen:'tAmen',pay:'tPay',ct:'tCt'};
+function openAdmin(){draft=clone(S);$('ov').classList.add('open');$('drawer').classList.add('open');renderAdmin()}
+function closeAdmin(){applyTheme(S.theme);$('ov').classList.remove('open');$('drawer').classList.remove('open')}
+function renderAdmin(){
+  $('tabs').innerHTML=TABS.map(k=>`<button class="${k==tab?'on':''}" data-tab="${k}">${t(TL[k])}</button>`).join('');
+  $('admFoot').style.display=tab=='bk'||tab=='fb'?'none':'flex';
+  $('saveNote').textContent=t(shared?'sharedNote':'localNote');
+  let h='';
+  if(tab=='bk'){
+    h=bookings.length?bookings.map(b=>`<div class="box bkc"><div class="hd"><b style="direction:ltr">${esc(b.id)}</b><span class="st ${esc(b.status)}">${esc(t(b.status)||b.status)}</span></div><div><b>${esc(b.name)}</b> · <span dir="ltr">${esc(b.phone)}</span>${b.email?' · '+esc(b.email):''}</div><div>${esc(b.roomName)} · ${esc(b.guests)} ${t('ppl')}</div><div>${esc(fmtDate(b.in))} ← ${esc(fmtDate(b.out))} · ${esc(b.nights)} ${t('nights')}</div><div>${t('total')}: <b>${esc(money(+b.total||0))}</b> · ${b.pay=='apple'?'Apple Pay':t('transfer')}${b.ref?` · <span dir="ltr">${esc(b.ref)}</span>`:''}</div>${b.notes?`<div class="muted">${esc(b.notes)}</div>`:''}<div class="hd"><select data-st="${esc(b.id)}" style="max-width:220px">${['pending','confirmed','paid','cancelled'].map(s=>`<option value="${s}"${s==b.status?' selected':''}>${t(s)}</option>`).join('')}</select><button class="del" data-delb="${esc(b.id)}">${t('del')}</button></div></div>`).join(''):`<p class="muted">${t('noBk')}</p>`;
+  }else if(tab=='fb'){
+    h=feedback.length?feedback.map(f=>`<div class="box bkc"><div class="hd"><b>${t(f.type=='complaint'?'complaint':'suggestion')} · <span dir="ltr">${esc(f.id)}</span></b><span class="st ${f.status=='done'?'confirmed':'pending'}">${t(f.status=='done'?'fbDoneSt':'fbNew')}</span></div><div style="white-space:pre-line">${esc(f.msg)}</div><div class="muted">${esc(f.name||'—')}${f.phone?` · <span dir="ltr">${esc(f.phone)}</span>`:''}${f.bk?` · ${t('bookingNo')}: <span dir="ltr">${esc(f.bk)}</span>`:''} · ${esc(fmtDate(String(f.created||'').slice(0,10)))}</div><div class="hd"><select data-fbst="${esc(f.id)}" style="max-width:220px">${['new','done'].map(s=>`<option value="${s}"${s==f.status?' selected':''}>${t(s=='done'?'fbDoneSt':'fbNew')}</option>`).join('')}</select><button class="del" data-delf="${esc(f.id)}">${t('del')}</button></div></div>`).join(''):`<p class="muted">${t('noFb')}</p>`;
+  }else if(tab=='gen'){
+    h=`<div class="box">${pair('اسم الفندق','name')}${pair('العبارة الترحيبية','tagline')}${pair('نبذة','about','area')}</div><div class="box"><div class="grid2">${F(t('checkIn'),'checkIn','time')}${F(t('checkOut'),'checkOut','time')}${F(t('vat')+' %','vat','number')}</div>${pair('العملة','cur')}</div><div class="box">${pair(t('polHotel'),'policy','area')}</div>`;
+  }else if(tab=='look'){
+    const sw=(k,l)=>`<label class="lbl">${esc(l)}<input type="color" data-k="theme.${k}" value="${esc(hx(get(draft,'theme.'+k),DEFTHEME[k]))}" style="padding:4px;height:52px"></label>`;
+    const hn={dusk:['غروب','Dusk'],day:['نهار','Daylight'],night:['ليل','Night'],sand:['رملي','Desert sand'],rose:['وردي','Rose'],custom:['ألوان مخصصة','Custom colours']};
+    h=`<div class="box"><b>${L=='ar'?'ألوان الموقع':'Site colours'}</b><div class="grid2">${sw('primary',L=='ar'?'اللون الأساسي':'Primary colour')}${sw('accent',L=='ar'?'لون الأزرار':'Button colour')}${sw('bg',L=='ar'?'الخلفية (الوضع الفاتح)':'Background (light)')}${sw('bgDark',L=='ar'?'الخلفية (الوضع الداكن)':'Background (dark)')}</div></div>
+    <div class="box"><b>${L=='ar'?'خلفية الواجهة الرئيسية':'Hero background'}</b><label class="lbl">${L=='ar'?'نمط السماء':'Sky style'}<select data-k="theme.hero">${Object.keys(hn).map(k=>`<option value="${k}"${k==draft.theme.hero?' selected':''}>${hn[k][L=='ar'?0:1]}</option>`).join('')}</select></label>${draft.theme.hero=='custom'?`<div class="grid2">${[0,1,2,3].map(i=>`<label class="lbl">${L=='ar'?'درجة':'Shade'} ${i+1}<input type="color" data-k="theme.sky.${i}" value="${esc(hx(draft.theme.sky?.[i],PRESETS.dusk[i]))}" style="padding:4px;height:52px"></label>`).join('')}</div>`:''}
+    <label class="lbl">${L=='ar'?'أو ارفع صورة للفندق كخلفية':'Or upload a hotel photo as background'}<input type="file" id="heroFile" accept="image/*"></label>${draft.theme.img?`<img src="${esc(draft.theme.img)}" alt="" style="width:100%;border-radius:12px;max-height:180px;object-fit:cover"><button class="del" data-rmimg>${L=='ar'?'إزالة الصورة':'Remove photo'}</button>`:''}</div>
+    <button class="btn ghost" data-resettheme>${L=='ar'?'استعادة الألوان الأصلية':'Restore original colours'}</button>`;
+  }else if(tab=='rooms'){
+    h=draft.rooms.map((r,i)=>`<div class="box"><div class="hd"><b>${esc(tx(r.name)||'—')}</b><button class="del" data-delr="${i}">${t('del')}</button></div>${F('ظاهرة للحجز / Available','rooms.'+i+'.on','check')}${pair('الاسم','rooms.'+i+'.name')}${pair('الوصف','rooms.'+i+'.desc')}${pair('الأسرّة','rooms.'+i+'.beds')}<div class="grid2">${F('السعر لليلة / Price','rooms.'+i+'.price','number')}${F('أقصى عدد ضيوف / Max guests','rooms.'+i+'.guests','number')}${F('المساحة م² / Size','rooms.'+i+'.size','number')}${F('اللون / Colour','rooms.'+i+'.color','color')}</div><div><b class="small">${L=='ar'?'صور الغرفة':'Room photos'} (${photos(r).length}/6)</b><div class="phs" style="margin-top:8px">${photos(r).map((p,j)=>`<div class="th"><img src="${esc(p)}" alt="">${j==0?`<span class="main">${L=='ar'?'الرئيسية':'Cover'}</span>`:''}<div class="tb">${j?`<button data-phmain="${i}.${j}" title="cover">★</button>`:'<span></span>'}<button data-phdel="${i}.${j}" title="delete">×</button></div></div>`).join('')}</div>${photos(r).length<6?`<label class="lbl" style="margin-top:8px">${L=='ar'?'إضافة صور':'Add photos'}<input type="file" accept="image/*" multiple data-phadd="${i}"></label>`:''}</div></div>`).join('')+`<button class="btn ghost" data-addr>${t('addRoom')}</button>`;
+  }else if(tab=='amen'){
+    h=draft.amen.map((a,i)=>`<div class="box"><div class="grid2">${F('عربي','amen.'+i+'.ar','text','dir="rtl"')}${F('English','amen.'+i+'.en','text','dir="ltr"')}</div><div class="hd"><label class="lbl" style="flex:1">Icon<select data-k="amen.${i}.icon">${Object.keys(ICONS).map(k=>`<option${k==a.icon?' selected':''}>${k}</option>`).join('')}</select></label><button class="del" data-dela="${i}">${t('del')}</button></div></div>`).join('')+`<button class="btn ghost" data-adda>${t('addAm')}</button>`;
+  }else if(tab=='pay'){
+    h=`<div class="box">${F(t('transfer'),'transferOn','check')}${F(t('bank'),'bank.bank')}${F(t('holder'),'bank.holder')}${F(t('iban'),'bank.iban','text','dir="ltr"')}</div><div class="box">${F('Apple Pay','applePay.on','check')}${F('رابط صفحة الدفع (https) / Payment link','applePay.link','url','dir="ltr" placeholder="https://"')}<p class="small muted" style="margin:0">ضع رابط دفع من بوابتك (مثل ميسّر أو Tap أو HyperPay) ليظهر زر الدفع للضيف. بدون رابط يُسجَّل الحجز ويُرسل له الرابط لاحقًا.</p></div>`;
+  }else{
+    h=`<div class="box">${F(t('phoneL'),'contact.phone','tel','dir="ltr"')}${F(t('waL')+' (966…)','contact.whatsapp','tel','dir="ltr"')}${F(t('emailL'),'contact.email','email','dir="ltr"')}${pair(t('addrL'),'contact.addr')}${F(t('mapL')+' (https)','contact.map','url','dir="ltr"')}</div>`;
+  }
+  $('admBody').innerHTML=h;
+}
+async function saveAdmin(){
+  draft.sample=false;draft.rooms.forEach(r=>{r.price=+r.price||0;r.guests=Math.max(1,+r.guests||1);r.size=+r.size||0});draft.vat=+draft.vat||0;
+  S=clone(draft);try{localStorage.setItem('sw_settings2',JSON.stringify(S))}catch(e){toast(L=='ar'?'مساحة الحفظ امتلأت، قلّل عدد الصور.':'Storage is full, remove some photos.');renderSite();return}
+  if(db&&shared){try{await db.doc('site/settings').set(S);toast(t('saved'))}catch(e){toast(t('failed'))}}else toast(t('saved'));
+  renderSite();
+}
+async function setStatus(id,st){const b=bookings.find(x=>x.id==id);if(!b)return;b.status=st;if(shared){try{await db.doc('bookings/'+id).update({status:st})}catch(e){toast(t('failed'))}}else{try{localStorage.setItem('sw_bookings',JSON.stringify(bookings))}catch(e){}}renderAdmin()}
+async function delBooking(id){bookings=bookings.filter(x=>x.id!=id);if(shared){try{await db.doc('bookings/'+id).delete()}catch(e){toast(t('failed'))}}else{try{localStorage.setItem('sw_bookings',JSON.stringify(bookings))}catch(e){}}renderAdmin()}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('button,a');if(!g)return;
+  if(g.id=='langBtn'){L=L=='ar'?'en':'ar';try{localStorage.setItem('sw_lang',L)}catch(x){}renderSite();if($('drawer').classList.contains('open'))renderAdmin();return}
+  if(g.dataset.pick!=null){B.room=+g.dataset.pick;const mx=+S.rooms[B.room].guests||1;if(B.guests>mx)B.guests=mx;step=1;done=null;renderBook();$('book').scrollIntoView({behavior:'smooth'});return}
+  if(g.dataset.step){const d=+g.dataset.step;if(d>0){const er=validate();if(er){$('err').textContent=er;return}}step=Math.min(3,Math.max(1,step+d));renderBook();return}
+  if(g.dataset.pay){B.pay=g.dataset.pay;renderBook();return}
+  if(g.id=='confirmBtn'){submit();return}
+  if(g.dataset.new!=null){done=null;step=1;B.name=B.name;B.ref='';renderBook();return}
+  if(g.dataset.copy!=null){const v=g.dataset.copy;navigator.clipboard?.writeText(v).then(()=>{g.textContent=t('copied')},()=>{}).catch(()=>{});return}
+  if(g.dataset.fbt){FB.type=g.dataset.fbt;renderFb();return}
+  if(g.id=='fbSend'){sendFb();return}
+  if(g.dataset.fbagain!=null){fbDone=null;renderFb();return}
+  if(g.dataset.delf!=null){if(g.dataset.arm){delFb(g.dataset.delf)}else{g.dataset.arm=1;g.textContent=t('sure')}return}
+  if(g.id=='adminBtn'){openAdmin();return}
+  if(g.id=='closeAdm'){closeAdmin();return}
+  if(g.id=='saveAdm'){saveAdmin();return}
+  if(g.dataset.tab){tab=g.dataset.tab;renderAdmin();return}
+  if(g.dataset.gal!=null){lbR=+g.dataset.gal;lbI=0;showLb();return}
+  if(g.dataset.lbs){lbI+=+g.dataset.lbs;showLb();return}
+  if(g.dataset.lbx!=null){$('lb').classList.remove('open');return}
+  if(g.dataset.phdel){const[i,j]=g.dataset.phdel.split('.').map(Number);draft.rooms[i].photos=photos(draft.rooms[i]);draft.rooms[i].photos.splice(j,1);renderAdmin();return}
+  if(g.dataset.phmain){const[i,j]=g.dataset.phmain.split('.').map(Number);const ps=photos(draft.rooms[i]);ps.unshift(ps.splice(j,1)[0]);draft.rooms[i].photos=ps;renderAdmin();return}
+  if(g.dataset.rmimg!=null){draft.theme.img='';applyTheme(draft.theme);renderAdmin();return}
+  if(g.dataset.resettheme!=null){draft.theme=clone(DEFTHEME);applyTheme(draft.theme);renderAdmin();return}
+  if(g.dataset.delr!=null){draft.rooms.splice(+g.dataset.delr,1);renderAdmin();return}
+  if(g.dataset.addr!=null){draft.rooms.push({name:{ar:'غرفة جديدة',en:'New room'},desc:{ar:'',en:''},beds:{ar:'',en:''},price:300,guests:2,size:30,color:'#2f7aa8',on:true});renderAdmin();return}
+  if(g.dataset.dela!=null){draft.amen.splice(+g.dataset.dela,1);renderAdmin();return}
+  if(g.dataset.adda!=null){draft.amen.push({ar:'',en:'',icon:'star'});renderAdmin();return}
+  if(g.dataset.delb!=null){if(g.dataset.arm){delBooking(g.dataset.delb)}else{g.dataset.arm=1;g.textContent=t('sure')}return}
+});
+$('ov').addEventListener('click',closeAdmin);
+$('lb').addEventListener('click',e=>{if(e.target.id=='lb')$('lb').classList.remove('open')});
+$('fbPanel').addEventListener('input',e=>{const k=e.target.dataset.fb;if(k)FB[k]=e.target.value});
+document.addEventListener('keydown',e=>{const lo=$('lb').classList.contains('open');if(e.key=='Escape'){if(lo)$('lb').classList.remove('open');else closeAdmin()}if(lo&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){lbI+=e.key=='ArrowRight'?1:-1;showLb()}});
+$('bkPanel').addEventListener('input',e=>{const k=e.target.dataset.b;if(!k)return;B[k]=k=='room'||k=='guests'?+e.target.value:e.target.value;
+  if(k=='in'&&B.out<=B.in){B.out=addDay(B.in,1)}
+  if(k=='room'||k=='in'){const mx=+(S.rooms[B.room]?.guests)||1;if(B.guests>mx)B.guests=mx;renderBook()}else renderSum()});
+$('admBody').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.type=='checkbox'?e.target.checked:e.target.value;setp(draft,k,v);if(k.startsWith('theme.'))applyTheme(draft.theme);if(k=='theme.hero'){if(v=='custom'&&!Array.isArray(draft.theme.sky))draft.theme.sky=[...PRESETS.dusk];renderAdmin()}});
+$('admBody').addEventListener('change',async e=>{if(e.target.dataset.phadd!=null){const i=+e.target.dataset.phadd,r=draft.rooms[i];r.photos=photos(r);for(const f of [...e.target.files].slice(0,6-r.photos.length)){try{r.photos.push(await shrink(f,900,75000))}catch(x){toast(t('failed'))}}renderAdmin();return}if(e.target.id=='heroFile'&&e.target.files[0]){try{draft.theme.img=await shrink(e.target.files[0]);applyTheme(draft.theme);renderAdmin()}catch(x){toast(t('failed'))}return}const k=e.target.dataset.k;if(k&&e.target.type=='checkbox')setp(draft,k,e.target.checked);if(e.target.dataset.st)setStatus(e.target.dataset.st,e.target.value);if(e.target.dataset.fbst)setFb(e.target.dataset.fbst,e.target.value)});
+$('qIn').addEventListener('change',e=>{if($('qOut').value<=e.target.value)$('qOut').value=addDay(e.target.value,1);$('qOut').min=addDay(e.target.value,1)});
+$('qForm').addEventListener('submit',e=>{e.preventDefault();B.in=$('qIn').value||today();B.out=$('qOut').value||addDay(B.in,1);B.room=+$('qRoom').value;B.guests=Math.min(+$('qG').value,+(S.rooms[B.room]?.guests)||6);step=1;done=null;renderBook();$('book').scrollIntoView({behavior:'smooth'})});
+
+try{bookings=JSON.parse(localStorage.getItem('sw_bookings')||'[]');feedback=JSON.parse(localStorage.getItem('sw_feedback')||'[]')}catch(e){}
+renderSite();
+
+(async()=>{
+  const C=typeof claude!=='undefined'?claude:null;
+  let user=null;
+  try{user=C?await C.use('user'):null}catch(e){}
+  try{db=C?await C.use('db'):null}catch(e){db=null}
+  let edit=null;try{edit=user?await user.canEdit():null}catch(e){}
+  canAdmin=edit===true||(!user&&!db);shared=!!(db&&edit===true);
+  $('adminBtn').hidden=!canAdmin;
+  if(!db)return;
+  db.doc('site/settings').onSnapshot(s=>{if(s.exists){S=merge(DEF,clone(s.data()));try{localStorage.setItem('sw_settings2',JSON.stringify(S))}catch(e){}renderSite()}},()=>{});
+  if(shared){
+    bookings=[];
+    db.collection('bookings').orderBy('created','desc').onSnapshot(q=>{bookings=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='bk')renderAdmin()},()=>{});
+    feedback=[];db.collection('feedback').orderBy('created','desc').onSnapshot(q=>{feedback=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='fb')renderAdmin()},()=>{});
+  }
+})();
+}
+</script>
+</body>
+</html>
