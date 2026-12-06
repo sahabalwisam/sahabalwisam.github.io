@@ -154,7 +154,7 @@ button.art{cursor:zoom-in}.cnt{position:absolute;bottom:10px;inset-inline-end:10
 .sample{font-size:13px;color:var(--mut);background:var(--soft);display:inline-block;padding:6px 12px;border-radius:10px}
 </style>
 <section class="band" id="rooms" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><div><h2 data-i="roomsTitle">غرفنا وأجنحتنا</h2><p data-i="roomsSub">مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.</p></div><span class="sample" id="sampleNote" data-i="sample">الأسعار وبيانات الدفع والتواصل حاليًا تجريبية، عدّلها من لوحة التحكم.</span></div>
+  <div class="sec-h"><div><h2 data-i="roomsTitle">غرفنا وأجنحتنا</h2><p data-i="roomsSub">مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.</p></div></div>
   <div class="rooms" id="roomList"></div>
 </div></section>
 
@@ -371,7 +371,7 @@ function renderSite(){
   ['brandName','hName','fName'].forEach(id=>$(id).textContent=tx(S.name));
   $('hTag').textContent=tx(S.tagline);$('aboutTxt').textContent=tx(S.about);
   $('pIn').textContent=fmtTime(S.checkIn);$('pOut').textContent=fmtTime(S.checkOut);
-  $('polTxt').textContent=tx(S.policy);$('sampleNote').hidden=!(S.sample&&canAdmin);
+  $('polTxt').textContent=tx(S.policy);
   $('fYear').textContent='© '+new Date().getFullYear();
   const ar=activeRooms();
   $('stats').innerHTML=[['24/7',t('stats2')],[String(S.amen.length),t('stats4')]].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span class="muted small">${esc(s)}</span></div>`).join('');
