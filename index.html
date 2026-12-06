@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.15;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
-a{color:inherit}.wrap{max-width:1240px;margin-inline:auto}
+a{color:inherit}html{scroll-padding-top:120px}.wrap{max-width:1240px;margin-inline:auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
@@ -46,7 +46,7 @@ textarea{min-height:96px;resize:vertical}
 .top .act{display:flex;gap:8px;align-items:center}
 .adm{display:inline-flex;align-items:center;gap:6px}.adm[hidden]{display:none}
 .lang{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
-@media(max-width:860px){.top nav{display:none}.top .act{margin-inline-start:auto}.top .btn{padding:0 16px}}
+@media(max-width:860px){.top .wrap{flex-wrap:wrap;row-gap:6px}.top nav{order:3;width:100%;margin:0;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:14px;white-space:nowrap}.top .act{margin-inline-start:auto}.top .btn{padding:0 16px}}
 @media(max-width:560px){.adm span{display:none}}
 @media(max-width:420px){.brand span{font-size:17px}.top .act .btn{display:none}}
 </style>
