@@ -301,9 +301,12 @@ footer button{background:none;border:1px solid rgba(255,255,255,.25);color:#cfe0
 <div class="lgw" id="lg" role="dialog" aria-modal="true"><form class="lgb" id="lgForm"><h3 data-i="lgT">دخول الإدارة</h3><label class="lbl"><span data-i="lgP">كلمة المرور</span><input type="password" id="lgPw" autocomplete="current-password" dir="ltr"></label><p class="err" id="lgErr"></p><div style="display:flex;gap:10px"><button class="btn" type="submit" data-i="lgGo">دخول</button><button class="btn ghost" type="button" id="lgX" data-i="close">إغلاق</button></div></form></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
-const T={nRooms:["الغرف","Rooms"],nAmen:["المرافق","Amenities"],nPolicy:["المواعيد والسياسات","Times & policies"],nContact:["تواصل معنا","Contact"],nFb:["الشكاوى والاقتراحات","Feedback"],fbTitle:["الشكاوى والاقتراحات","Complaints & suggestions"],fbSub:["رأيك يهمنا. اكتب لنا شكواك أو اقتراحك وسنهتم بها في أقرب وقت.","Your opinion matters. Send us a complaint or suggestion and we will look into it promptly."],complaint:["شكوى","Complaint"],suggestion:["اقتراح","Suggestion"],fbName:["الاسم (اختياري)","Name (optional)"],fbPhone:["رقم الجوال (اختياري)","Mobile (optional)"],fbBk:["رقم الحجز (اختياري)","Booking no. (optional)"],fbMsg:["اكتب رسالتك","Your message"],fbSend:["إرسال","Send"],fbErr:["اكتب رسالتك أولًا.","Please write your message first."],fbDone:["شكرًا لك، وصلتنا رسالتك.","Thank you, we received your message."],fbDoneLocal:["فتحنا لك واتساب برسالتك جاهزة، اضغط «إرسال» هناك لتصل مباشرة لإدارة الفندق فقط. إذا لم يُفتح اضغط الزر بالأسفل.","We opened WhatsApp with your message ready. Tap Send there so it reaches hotel management only. If it did not open, use the button below."],fbAgain:["رسالة جديدة","New message"],tFb:["الشكاوى والاقتراحات","Feedback"],noFb:["لا توجد رسائل بعد.","No messages yet."],fbNew:["جديدة","New"],fbDoneSt:["تمت المعالجة","Resolved"],bookNow:["احجز الآن","Book now"],checkIn:["تسجيل الدخول","Check-in"],checkOut:["تسجيل الخروج","Check-out"],checkInDate:["تاريخ الوصول","Arrival"],checkOutDate:["تاريخ المغادرة","Departure"],room:["الغرفة","Room"],guests:["عدد الضيوف","Guests"],checkAvail:["متابعة الحجز","Continue booking"],welcome:["أهلًا بك في سحاب الوسام","Welcome to Sahab Al-Wesam"],roomsTitle:["غرفنا وأجنحتنا","Rooms & suites"],roomsSub:["مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.","Comfortable spaces with modern touches. Pick what suits your stay."],sample:["(تظهر لك فقط) أسعار الغرف حاليًا تجريبية، عدّلها من لوحة التحكم.","(Only you see this) Room prices are samples for now. Edit them in the admin panel."],amenTitle:["المرافق والخدمات","Amenities & services"],amenSub:["كل ما تحتاجه لإقامة هادئة.","Everything you need for a calm stay."],polTitle:["المواعيد والسياسات","Times & policies"],fromTime:["ابتداءً من هذا الوقت","From this time"],untilTime:["حتى هذا الوقت","Until this time"],polHotel:["سياسات الفندق","Hotel policies"],bookTitle:["احجز إقامتك","Book your stay"],bookSub:["ثلاث خطوات بسيطة، ويصلك تأكيد الحجز من الفندق.","Three simple steps, then the hotel confirms your booking."],ctTitle:["تواصل معنا","Contact us"],admin:["لوحة التحكم","Admin panel"],close:["إغلاق","Close"],lgT:["دخول الإدارة","Admin sign-in"],lgP:["كلمة المرور","Password"],lgGo:["دخول","Sign in"],lgErr:["كلمة المرور غير صحيحة.","Wrong password."],logout:["تسجيل خروج","Sign out"],save:["حفظ التغييرات","Save changes"],
+const T={nRooms:["الغرف","Rooms"],nAmen:["المرافق","Amenities"],nPolicy:["المواعيد والسياسات","Times & policies"],nContact:["تواصل معنا","Contact"],nFb:["الشكاوى والاقتراحات","Feedback"],fbTitle:["الشكاوى والاقتراحات","Complaints & suggestions"],fbSub:["رأيك يهمنا. اكتب لنا شكواك أو اقتراحك وسنهتم بها في أقرب وقت.","Your opinion matters. Send us a complaint or suggestion and we will look into it promptly."],complaint:["شكوى","Complaint"],suggestion:["اقتراح","Suggestion"],fbName:["الاسم (اختياري)","Name (optional)"],fbPhone:["رقم الجوال (اختياري)","Mobile (optional)"],fbBk:["رقم الحجز (اختياري)","Booking no. (optional)"],fbMsg:["اكتب رسالتك","Your message"],fbSend:["إرسال","Send"],fbErr:["اكتب رسالتك أولًا.","Please write your message first."],fbDone:["شكرًا لك، وصلتنا رسالتك.","Thank you, we received your message."],fbDoneLocal:["فتحنا لك واتساب برسالتك جاهزة، اضغط «إرسال» هناك لتصل مباشرة لإدارة الفندق فقط. إذا لم يُفتح اضغط الزر بالأسفل.","We opened WhatsApp with your message ready. Tap Send there so it reaches hotel management only. If it did not open, use the button below."],fbAgain:["رسالة جديدة","New message"],tFb:["الشكاوى والاقتراحات","Feedback"],noFb:["لا توجد رسائل بعد.","No messages yet."],fbNew:["جديدة","New"],fbDoneSt:["تمت المعالجة","Resolved"],bookNow:["احجز الآن","Book now"],checkIn:["تسجيل الدخول","Check-in"],checkOut:["تسجيل الخروج","Check-out"],checkInDate:["تاريخ الوصول","Arrival"],checkOutDate:["تاريخ المغادرة","Departure"],room:["الغرفة","Room"],guests:["عدد الضيوف","Guests"],checkAvail:["متابعة الحجز","Continue booking"],welcome:["أهلًا بك في سحاب الوسام","Welcome to Sahab Al-Wesam"],roomsTitle:["غرفنا وأجنحتنا","Rooms & suites"],roomsSub:["مساحات مريحة بتفاصيل عصرية، اختر ما يناسب إقامتك.","Comfortable spaces with modern touches. Pick what suits your stay."],sample:["(تظهر لك فقط) أسعار الغرف حاليًا تجريبية، عدّلها من لوحة التحكم.","(Only you see this) Room prices are samples for now. Edit them in the admin panel."],amenTitle:["المرافق والخدمات","Amenities & services"],amenSub:["كل ما تحتاجه لإقامة هادئة.","Everything you need for a calm stay."],polTitle:["المواعيد والسياسات","Times & policies"],fromTime:["ابتداءً من هذا الوقت","From this time"],untilTime:["حتى هذا الوقت","Until this time"],polHotel:["سياسات الفندق","Hotel policies"],bookTitle:["احجز إقامتك","Book your stay"],bookSub:["ثلاث خطوات بسيطة، ويصلك تأكيد الحجز من الفندق.","Three simple steps, then the hotel confirms your booking."],ctTitle:["تواصل معنا","Contact us"],admin:["لوحة التحكم","Admin panel"],close:["إغلاق","Close"],lgT:["دخول الإدارة","Admin sign-in"],lgP:["كلمة مرور الإدارة","Admin password"],lgGo:["دخول","Sign in"],lgErr:["كلمة المرور غير صحيحة.","Wrong password."],logout:["تسجيل خروج","Sign out"],save:["حفظ التغييرات","Save changes"],
 s1:["الإقامة","Stay"],s2:["بياناتك","Your details"],s3:["الدفع","Payment"],perNight:["/ الليلة","/ night"],upTo:["حتى","Up to"],ppl:["ضيوف","guests"],sqm:["م²","m²"],choose:["اختر","Select"],next:["التالي","Next"],back:["رجوع","Back"],confirm:["تأكيد الحجز","Confirm booking"],fullName:["الاسم الكامل","Full name"],phone:["رقم الجوال","Mobile number"],email:["البريد الإلكتروني (اختياري)","Email (optional)"],notes:["ملاحظات أو طلبات خاصة","Notes or special requests"],transfer:["تحويل بنكي","Bank transfer"],transferD:["حوّل المبلغ إلى حساب الفندق وأرسل رقم العملية.","Transfer to the hotel account and share the reference."],appleD:["ادفع بلمسة واحدة من جهازك بأمان.","Pay securely with one touch."],bank:["البنك","Bank"],holder:["اسم المستفيد","Beneficiary"],iban:["رقم الآيبان","IBAN"],copy:["نسخ","Copy"],copied:["تم النسخ","Copied"],ref:["رقم عملية التحويل (اختياري)","Transfer reference (optional)"],payApple:["ادفع الآن عبر","Pay now with"],appleNoLink:["بعد تأكيد الحجز يرسل لك الفندق رابط الدفع عبر Apple Pay.","After you confirm, the hotel sends you an Apple Pay payment link."],appleLinkNote:["افتح صفحة الدفع، ثم اضغط تأكيد الحجز.","Open the payment page, then confirm your booking."],summary:["ملخص الحجز","Booking summary"],nights:["عدد الليالي","Nights"],subtotal:["المجموع","Subtotal"],vat:["ضريبة القيمة المضافة","VAT"],total:["الإجمالي","Total"],pickDates:["اختر التواريخ والغرفة لعرض السعر.","Pick dates and a room to see the price."],eDates:["اختر تاريخ وصول ومغادرة صحيحين.","Choose valid arrival and departure dates."],eRoom:["اختر الغرفة.","Choose a room."],eName:["اكتب الاسم ورقم الجوال.","Enter your name and mobile number."],eNoPay:["لا توجد طريقة دفع مفعّلة حاليًا.","No payment method is enabled."],doneT:["تم استلام طلب حجزك","Your booking request is in"],doneP:["احتفظ برقم الحجز. يتواصل معك الفندق لتأكيد الحجز والدفع.","Keep this number. The hotel will contact you to confirm and settle payment."],doneLocal:["أرسل الطلب للفندق عبر واتساب لإتمامه.","Send the request to the hotel on WhatsApp to complete it."],bookingNo:["رقم الحجز","Booking no."],sendWa:["إرسال الطلب عبر واتساب","Send via WhatsApp"],newB:["حجز جديد","New booking"],payMethod:["طريقة الدفع","Payment"],waHello:["مرحبًا، أرغب بتأكيد حجزي في","Hello, I'd like to confirm my booking at"],
 phoneL:["الهاتف","Phone"],waL:["واتساب","WhatsApp"],waTap:["اضغط للمحادثة","Tap to chat"],mailTap:["اضغط للمراسلة","Tap to email"],telTap:["اضغط للاتصال","Tap to call"],mailSub:["استفسار حجز -","Booking enquiry -"],waHi:["مرحبًا، أرغب بالاستفسار عن الحجز في","Hello, I have a booking question for"],emailL:["البريد","Email"],addrL:["العنوان","Address"],mapL:["الموقع على الخريطة","Location on map"],openMap:["افتح الخريطة","Open map"],
 tBk:["الحجوزات","Bookings"],tGen:["عام","General"],tLook:["المظهر والألوان","Look & colours"],tRooms:["الغرف","Rooms"],tAmen:["المرافق","Amenities"],tPay:["الدفع","Payment"],tCt:["التواصل","Contact"],noBk:["لا توجد حجوزات بعد.","No bookings yet."],status:["الحالة","Status"],pending:["بانتظار التأكيد","Pending"],confirmed:["مؤكد","Confirmed"],paid:["مدفوع","Paid"],cancelled:["ملغي","Cancelled"],del:["حذف","Delete"],sure:["تأكيد الحذف؟","Confirm delete?"],addRoom:["إضافة غرفة","Add room"],addAm:["إضافة ميزة","Add amenity"],saved:["تم الحفظ","Saved"],localNote:["التعديلات تُحفظ في هذا المتصفح فقط.","Changes are saved in this browser only."],sharedNote:["التعديلات تظهر لكل الزوار بعد الحفظ.","Changes go live for every visitor after saving."],failed:["تعذر الحفظ، حاول مرة أخرى.","Couldn't save, try again."],stats1:["دقيقة استقبال","Min check-in"],stats2:["خدمة الاستقبال","Reception"],stats3:["نوع إقامة","Room types"],stats4:["خدمات ومرافق","Amenities"]};
@@ -346,6 +349,13 @@ function applyTheme(th){th={...DEFTHEME,...(th||{})};const r=document.documentEl
 async function shrink(file,maxW=1600,lim=230000){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});const sc=Math.min(1,maxW/im.naturalWidth);const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,d;do{d=c.toDataURL('image/jpeg',q);q-=.08}while(d.length>lim&&q>.3);return d}finally{URL.revokeObjectURL(url)}}
 const okImg=s=>typeof s=='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 const photos=r=>(Array.isArray(r.photos)?r.photos:[]).filter(okImg);
+const FBCFG={apiKey:"AIzaSyBI-6Own8l5p8iSh7tyeCwywfZwmrRH1wc",authDomain:"sahabalwisam-73787.firebaseapp.com",projectId:"sahabalwisam-73787",storageBucket:"sahabalwisam-73787.firebasestorage.app",messagingSenderId:"378366937866",appId:"1:378366937866:web:fa6267d2dc8b1d7ab5c8f3"};
+const ADMIN_EMAIL='sahabalwisam@gmail.com';
+let pendOpen=false,fbMode=false,auth=null,PH={},subsOn=false;
+const norm=()=>{S.rooms.forEach((r,i)=>{if(!r.id)r.id='r'+(i+1)})};
+const noPh=s=>{const o=clone(s);o.rooms.forEach(r=>{delete r.photos});return o};
+const attachPh=()=>{if(fbMode)S.rooms.forEach(r=>{r.photos=PH[r.id]||[]})};
+const cacheS=()=>{try{localStorage.setItem('sw_settings2',JSON.stringify(fbMode?noPh(S):S))}catch(e){}};
 const ADMIN_HASH='fcbfe4300c33e00da73ff2fd5e32c8122d850cd77369e3c30e15e0cc25cfdb80';
 let unlocked=false;try{unlocked=localStorage.getItem('sw_adm')===ADMIN_HASH}catch(e){}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -456,7 +466,7 @@ function closeAdmin(){applyTheme(S.theme);$('ov').classList.remove('open');$('dr
 function renderAdmin(){
   $('tabs').innerHTML=TABS.map(k=>`<button class="${k==tab?'on':''}" data-tab="${k}">${t(TL[k])}</button>`).join('');
   $('admFoot').style.display=tab=='bk'||tab=='fb'?'none':'flex';
-  $('saveNote').textContent=t(shared?'sharedNote':'localNote');
+  $('saveNote').textContent=t(shared?'sharedNote':'localNote');$('saveAdm').disabled=false;
   let h='';
   if(tab=='bk'){
     h=bookings.length?bookings.map(b=>`<div class="box bkc"><div class="hd"><b style="direction:ltr">${esc(b.id)}</b><span class="st ${esc(b.status)}">${esc(t(b.status)||b.status)}</span></div><div><b>${esc(b.name)}</b> · <span dir="ltr">${esc(b.phone)}</span>${b.email?' · '+esc(b.email):''}</div><div>${esc(b.roomName)} · ${esc(b.guests)} ${t('ppl')}</div><div>${esc(fmtDate(b.in))} ← ${esc(fmtDate(b.out))} · ${esc(b.nights)} ${t('nights')}</div><div>${t('total')}: <b>${esc(money(+b.total||0))}</b> · ${b.pay=='apple'?'Apple Pay':t('transfer')}${b.ref?` · <span dir="ltr">${esc(b.ref)}</span>`:''}</div>${b.notes?`<div class="muted">${esc(b.notes)}</div>`:''}<div class="hd"><select data-st="${esc(b.id)}" style="max-width:220px">${['pending','confirmed','paid','cancelled'].map(s=>`<option value="${s}"${s==b.status?' selected':''}>${t(s)}</option>`).join('')}</select><button class="del" data-delb="${esc(b.id)}">${t('del')}</button></div></div>`).join(''):`<p class="muted">${t('noBk')}</p>`;
@@ -483,9 +493,13 @@ function renderAdmin(){
   $('admBody').innerHTML=h;
 }
 async function saveAdmin(){
-  draft.sample=false;draft.rooms.forEach(r=>{r.price=+r.price||0;r.guests=Math.max(1,+r.guests||1);r.size=+r.size||0});draft.vat=+draft.vat||0;
-  S=clone(draft);try{localStorage.setItem('sw_settings2',JSON.stringify(S))}catch(e){toast(L=='ar'?'مساحة الحفظ امتلأت، قلّل عدد الصور.':'Storage is full, remove some photos.');renderSite();return}
-  if(db&&shared){try{await db.doc('site/settings').set(S);toast(t('saved'))}catch(e){toast(t('failed'))}}else toast(t('saved'));
+  draft.sample=false;draft.rooms.forEach((r,i)=>{r.price=+r.price||0;r.guests=Math.max(1,+r.guests||1);r.size=+r.size||0;if(!r.id)r.id='r'+Date.now().toString(36)+i});draft.vat=+draft.vat||0;
+  S=clone(draft);
+  if(!fbMode){try{localStorage.setItem('sw_settings2',JSON.stringify(S))}catch(e){toast(L=='ar'?'مساحة الحفظ امتلأت، قلّل عدد الصور.':'Storage is full, remove some photos.');renderSite();return}}else cacheS();
+  if(db&&shared){$('saveAdm').disabled=true;try{await db.doc('site/settings').set(noPh(S));
+    for(const r of S.rooms){const p=photos(r);if(JSON.stringify(p)!==JSON.stringify(PH[r.id]||[])){await db.doc('photos/'+r.id).set({photos:p});PH[r.id]=p}}
+    for(const id of Object.keys(PH)){if(!S.rooms.some(r=>r.id==id)){await db.doc('photos/'+id).delete();delete PH[id]}}
+    toast(t('saved'))}catch(e){toast(t('failed'))}$('saveAdm').disabled=false}else toast(t('saved'));
   renderSite();
 }
 async function setStatus(id,st){const b=bookings.find(x=>x.id==id);if(!b)return;b.status=st;if(shared){try{await db.doc('bookings/'+id).update({status:st})}catch(e){toast(t('failed'))}}else{try{localStorage.setItem('sw_bookings',JSON.stringify(bookings))}catch(e){}}renderAdmin()}
@@ -507,7 +521,7 @@ document.addEventListener('click',e=>{
   if(g.dataset.delf!=null){if(g.dataset.arm){delFb(g.dataset.delf)}else{g.dataset.arm=1;g.textContent=t('sure')}return}
   if(g.id=='adminBtn'){if(canAdmin)openAdmin();else showLogin();return}
   if(g.id=='lgX'){$('lg').classList.remove('open');return}
-  if(g.id=='logout'){unlocked=false;try{localStorage.removeItem('sw_adm')}catch(x){}if(!editor){canAdmin=false;$('adminBtn').hidden=true}closeAdmin();renderSite();return}
+  if(g.id=='logout'){if(auth){auth.signOut();closeAdmin();return}unlocked=false;try{localStorage.removeItem('sw_adm')}catch(x){}if(!editor){canAdmin=false;$('adminBtn').hidden=true}closeAdmin();renderSite();return}
   if(g.id=='closeAdm'){closeAdmin();return}
   if(g.id=='saveAdm'){saveAdmin();return}
   if(g.dataset.tab){tab=g.dataset.tab;renderAdmin();return}
@@ -525,7 +539,9 @@ document.addEventListener('click',e=>{
   if(g.dataset.delb!=null){if(g.dataset.arm){delBooking(g.dataset.delb)}else{g.dataset.arm=1;g.textContent=t('sure')}return}
 });
 $('ov').addEventListener('click',closeAdmin);
-$('lgForm').addEventListener('submit',async e=>{e.preventDefault();let hv='';try{hv=await sha($('lgPw').value)}catch(x){}if(hv===ADMIN_HASH){unlocked=true;canAdmin=true;try{localStorage.setItem('sw_adm',hv)}catch(x){}$('adminBtn').hidden=false;renderSite();$('lg').classList.remove('open');if(location.hash=='#admin')history.replaceState(null,'',location.pathname+location.search);openAdmin()}else $('lgErr').textContent=t('lgErr')});
+$('lgForm').addEventListener('submit',async e=>{e.preventDefault();$('lgErr').textContent='';
+  if(auth){try{pendOpen=true;await auth.signInWithEmailAndPassword(ADMIN_EMAIL,$('lgPw').value);$('lg').classList.remove('open');if(location.hash=='#admin')history.replaceState(null,'',location.pathname+location.search)}catch(x){pendOpen=false;$('lgErr').textContent=t('lgErr')}return}
+  let hv='';try{hv=await sha($('lgPw').value)}catch(x){}if(hv===ADMIN_HASH){unlocked=true;canAdmin=true;try{localStorage.setItem('sw_adm',hv)}catch(x){}$('adminBtn').hidden=false;renderSite();$('lg').classList.remove('open');if(location.hash=='#admin')history.replaceState(null,'',location.pathname+location.search);openAdmin()}else $('lgErr').textContent=t('lgErr')});
 function hashAdmin(){if(location.hash=='#admin'){if(canAdmin)openAdmin();else showLogin()}}
 window.addEventListener('hashchange',hashAdmin);
 $('lb').addEventListener('click',e=>{if(e.target.id=='lb')$('lb').classList.remove('open')});
@@ -540,11 +556,27 @@ $('qIn').addEventListener('change',e=>{if($('qOut').value<=e.target.value)$('qOu
 $('qForm').addEventListener('submit',e=>{e.preventDefault();B.in=$('qIn').value||today();B.out=$('qOut').value||addDay(B.in,1);B.room=+$('qRoom').value;B.guests=Math.min(+$('qG').value,+(S.rooms[B.room]?.guests)||6);step=1;done=null;renderBook();$('book').scrollIntoView({behavior:'smooth'})});
 
 try{bookings=JSON.parse(localStorage.getItem('sw_bookings')||'[]');feedback=JSON.parse(localStorage.getItem('sw_feedback')||'[]')}catch(e){}
-canAdmin=unlocked;renderSite();
-$('adminBtn').hidden=!unlocked;
+norm();canAdmin=unlocked&&typeof firebase=='undefined';renderSite();
+$('adminBtn').hidden=!canAdmin;
 
+function subAdmin(){if(subsOn||!db)return;subsOn=true;
+  bookings=[];db.collection('bookings').orderBy('created','desc').onSnapshot(q=>{bookings=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='bk')renderAdmin()},()=>{});
+  feedback=[];db.collection('feedback').orderBy('created','desc').onSnapshot(q=>{feedback=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='fb')renderAdmin()},()=>{})}
+function subSettings(){
+  db.doc('site/settings').onSnapshot(s=>{if(s.exists){S=merge(DEF,clone(s.data()));norm();attachPh();cacheS();renderSite()}},()=>{});
+  if(fbMode)db.collection('photos').onSnapshot(q=>{PH={};q.docs.forEach(d=>{PH[d.id]=(d.data().photos||[]).filter(okImg)});attachPh();renderSite()},()=>{});
+}
 (async()=>{
   const C=typeof claude!=='undefined'?claude:null;
+  if(!C&&typeof firebase!=='undefined'){
+    try{firebase.initializeApp(FBCFG);db=firebase.firestore();auth=firebase.auth();fbMode=true}catch(e){db=null;auth=null}
+    if(fbMode){
+      PH={};S.rooms.forEach(r=>{if(photos(r).length)r.photos=[]});
+      subSettings();
+      auth.onAuthStateChanged(u=>{const ok=!!u&&String(u.email).toLowerCase()==ADMIN_EMAIL;editor=ok;canAdmin=ok;shared=ok;$('adminBtn').hidden=!ok;if(ok)subAdmin();else if(u)auth.signOut();if(!ok&&$('drawer').classList.contains('open'))closeAdmin();renderSite();if(ok&&pendOpen){pendOpen=false;openAdmin()}else hashAdmin()});
+      return;
+    }
+  }
   let user=null;
   try{user=C?await C.use('user'):null}catch(e){}
   try{db=C?await C.use('db'):null}catch(e){db=null}
@@ -552,12 +584,8 @@ $('adminBtn').hidden=!unlocked;
   editor=edit===true;canAdmin=editor||unlocked;shared=!!(db&&editor);
   $('adminBtn').hidden=!canAdmin;renderSite();hashAdmin();
   if(!db)return;
-  db.doc('site/settings').onSnapshot(s=>{if(s.exists){S=merge(DEF,clone(s.data()));try{localStorage.setItem('sw_settings2',JSON.stringify(S))}catch(e){}renderSite()}},()=>{});
-  if(shared){
-    bookings=[];
-    db.collection('bookings').orderBy('created','desc').onSnapshot(q=>{bookings=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='bk')renderAdmin()},()=>{});
-    feedback=[];db.collection('feedback').orderBy('created','desc').onSnapshot(q=>{feedback=q.docs.map(d=>clone(d.data()));if($('drawer').classList.contains('open')&&tab=='fb')renderAdmin()},()=>{});
-  }
+  subSettings();
+  if(shared)subAdmin();
 })();
 }
 </script>
